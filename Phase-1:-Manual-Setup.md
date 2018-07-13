@@ -1,6 +1,14 @@
 Manually sets the mockup system.
 
-# Expected Components
+# Objectives
+
+* Install SLURM [doc](https://slurm.schedmd.com/quickstart_admin.html)
+* Install lmod and Easybuild
+* Building modules using Easybuild 
+* User management using LDAP and IPA
+* Documentation (this wiki)
+
+# Components
 
 * CentOS 7.5
 * SLURM
@@ -8,16 +16,7 @@ Manually sets the mockup system.
   * nhc: node health check 
   * PAM: pluggable authentication module
 * Easybuild
-* User management
-  * LDAP
-  * FreeIPA
-* Documentation (this wiki)
-
-# Objectives
-
-* Install SLURM [doc](https://slurm.schedmd.com/quickstart_admin.html)
-* Install lmod and Easybuild
-* Use Easybuild to build
+* Modules 
   * gcc
   * icc
   * OpenMPI
@@ -28,7 +27,9 @@ Manually sets the mockup system.
   * foss-mpich2
   * intel-openmpi
   * intel-mpich2
-* User management using LDAP and IPA
+* User management
+  * LDAP
+  * FreeIPA
 
 # Testing
 
