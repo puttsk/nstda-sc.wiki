@@ -1,5 +1,3 @@
-# Phase 1: Manual Setup
-
 Manually sets the mockup system.
 
 ## Expected Components
