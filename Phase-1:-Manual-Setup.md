@@ -1,6 +1,6 @@
 Manually sets the mockup system.
 
-## Expected Components
+# Expected Components
 
 * CentOS 7.5
 * SLURM
@@ -13,7 +13,7 @@ Manually sets the mockup system.
   * FreeIPA
 * Documentation (this wiki)
 
-## Objectives
+# Objectives
 
 * Install SLURM [doc](https://slurm.schedmd.com/quickstart_admin.html)
 * Install lmod and Easybuild
@@ -30,11 +30,11 @@ Manually sets the mockup system.
   * intel-mpich2
 * User management using LDAP and IPA
 
-## Testing
+# Testing
 
 > Having automatic script for testing might help in the future. 
 
-### Modules
+## Modules
 
 Testing module
 
@@ -47,21 +47,23 @@ Testing module
 * Load `icc`
 * Unload `intel-openmpi` - only python 3.6 should be left
 
-### HPL
+## HPL
 
 * Load gcc/icc module using `module load`
 * Compile HPL 
 * Use SLURM to allocate `n` cores or nodes and run HPL
 
-### Tensorflow
+## Tensorflow
 
 * Load python module using `module load`. Python module must come with `virtualenv`
 * Activate virtual environment
 * Install Tensorflow using `pip install tensorflow` 
 * Run some Tensorflow example, e.g. MNIST.
 
-### Spark
+## Spark
 
 * Build Spark locally using Easybuild
 * Load Spark using `module load`
 * Use SLURM to allocate `n` cores or nodes and run Spark
+
+# Notes
