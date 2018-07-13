@@ -34,6 +34,8 @@ Manually sets the mockup system.
 
 ## Testing
 
+> Having automatic script for testing might help in the future. 
+
 ### Modules
 
 Testing module
