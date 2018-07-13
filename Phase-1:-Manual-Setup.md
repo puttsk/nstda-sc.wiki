@@ -15,6 +15,7 @@ Manually sets the mockup system.
   * MUNGE
   * nhc: node health check 
   * PAM: pluggable authentication module
+  * cgroup: limit memory allocation. 
 * Easybuild
 * Modules 
   * gcc
