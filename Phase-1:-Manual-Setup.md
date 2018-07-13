@@ -20,6 +20,7 @@ Manually sets the mockup system.
 * Modules 
   * gcc
   * icc
+  * pgi
   * OpenMPI
   * mpich2
   * python 2.7
