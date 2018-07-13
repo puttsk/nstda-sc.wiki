@@ -37,8 +37,6 @@ Manually sets the mockup system.
 
 ## Modules
 
-Testing module
-
 * Load python 2.7 using `module load`
 * Load python 3.6 using `module load` - python 2.7 should be unloaded
 * Load gcc using `module load`
