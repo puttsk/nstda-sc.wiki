@@ -67,10 +67,3 @@ Testing module
 * Build Spark locally using Easybuild
 * Load Spark using `module load`
 * Use SLURM to allocate `n` cores or nodes and run Spark
-
-# Phase 2: Automatic Setup (Mockup)
-
-* Build automate script and use it for deploying on the mockup system'
-* Finalize design for pilot system
-
-# Phase 3: NSTDA-HPC Pilot
