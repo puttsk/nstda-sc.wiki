@@ -24,7 +24,6 @@ Manually sets the mockup system.
 * Easybuild
 * Modules 
   * gcc
-  * icc
   * pgi
   * OpenMPI
   * mpich2
@@ -32,8 +31,8 @@ Manually sets the mockup system.
   * python 3.6  
   * foss-openmpi
   * foss-mpich2
-  * intel-openmpi
-  * intel-mpich2
+  * pgi-openmpi
+  * pgi-mpich2
 * User management
   * LDAP
   * FreeIPA
@@ -71,5 +70,8 @@ Manually sets the mockup system.
 * Build Spark locally using Easybuild
 * Load Spark using `module load`
 * Use SLURM to allocate `n` cores or nodes and run Spark
+
+## Applications
+* LAMMPS
 
 # Notes
