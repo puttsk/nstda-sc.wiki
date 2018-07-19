@@ -7,10 +7,10 @@ Manually sets the mockup system.
 
 # Objectives
 
+* User management using LDAP and IPA
 * Install SLURM [doc](https://slurm.schedmd.com/quickstart_admin.html)
 * Install lmod and Easybuild
 * Building modules using Easybuild 
-* User management using LDAP and IPA
 * Documentation (this wiki)
 
 # Components
