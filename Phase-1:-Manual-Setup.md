@@ -1,5 +1,10 @@
 Manually sets the mockup system.
 
+# System setup
+
+* 1 Master
+* 1 Compute
+
 # Objectives
 
 * Install SLURM [doc](https://slurm.schedmd.com/quickstart_admin.html)
