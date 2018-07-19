@@ -1,1 +1,4 @@
 Plan for deploying NSTDA-HPC
+* [Phase 1: Manual Setup](./Phase-1:-Manual-Setup) 
+* [Phase 2: Automate Setup](./Phase-2:-Automatic-Setup) 
+* [Phase 3: Pilot System](./Phase-3:-Pilot-System)
