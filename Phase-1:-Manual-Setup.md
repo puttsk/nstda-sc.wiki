@@ -73,5 +73,7 @@ Manually sets the mockup system.
 
 ## Applications
 * LAMMPS
+* GROMACS
+* NAMD
 
 # Notes
