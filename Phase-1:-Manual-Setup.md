@@ -1,5 +1,27 @@
 Manually sets the mockup system.
 
+# TEST Environment
+
+* CPU 2 vCore
+* Ram 2 GB
+* HDD 20GB at /dev/sda1
+
+| IP       | NAME          | USER  |
+| ------------- |:-------------:| -----:|
+| 10.227.2.26 | NSTDAHPC01 | matt |
+| 10.227.2.27 | NSTDAHPC02 | matt |
+| 10.227.2.28 | NSTDAHPC03 | putt |
+| 10.227.2.29 | NSTDAHPC04 | putt |
+| 10.227.2.30 | NSTDAHPC05 | ee |
+| 10.227.2.31 | NSTDAHPC06 | ee |
+| 10.227.2.32 | NSTDAHPC07 | Krittin |
+| 10.227.2.33 | NSTDAHPC08 | Krittin |
+| 10.227.2.34 | NSTDAHPC09 | Aun |
+| 10.227.2.35 | NSTDAHPC10 | Aun |
+
+User: root
+
+
 # System setup
 
 * 1 Master
