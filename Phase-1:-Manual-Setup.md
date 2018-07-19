@@ -5,21 +5,20 @@ Manually sets the mockup system.
 * CPU 2 vCore
 * Ram 2 GB
 * HDD 20GB at /dev/sda1
+* Authentication method: username/password (user: root)
 
 | IP       | NAME          | USER  |
 | ------------- |:-------------:| -----:|
-| 10.227.2.26 | NSTDAHPC01 | matt |
-| 10.227.2.27 | NSTDAHPC02 | matt |
-| 10.227.2.28 | NSTDAHPC03 | putt |
-| 10.227.2.29 | NSTDAHPC04 | putt |
-| 10.227.2.30 | NSTDAHPC05 | ee |
-| 10.227.2.31 | NSTDAHPC06 | ee |
-| 10.227.2.32 | NSTDAHPC07 | Krittin |
-| 10.227.2.33 | NSTDAHPC08 | Krittin |
-| 10.227.2.34 | NSTDAHPC09 | Aun |
-| 10.227.2.35 | NSTDAHPC10 | Aun |
-
-User: root
+| 10.227.2.26 (TEMP) | NSTDAHPC01 | matt |
+| 10.227.2.27 (TEMP) | NSTDAHPC02 | matt |
+| 10.227.2.28 (TEMP) | NSTDAHPC03 | putt |
+| 10.227.2.29 (TEMP) | NSTDAHPC04 | putt |
+| 10.227.2.30 (TEMP) | NSTDAHPC05 | ee |
+| 10.227.2.31 (TEMP) | NSTDAHPC06 | ee |
+| 10.227.2.32 (TEMP) | NSTDAHPC07 | Krittin |
+| 10.227.2.33 (TEMP) | NSTDAHPC08 | Krittin |
+| 10.227.2.34 (TEMP) | NSTDAHPC09 | Aun |
+| 10.227.2.35 (TEMP) | NSTDAHPC10 | Aun |
 
 
 # System setup
