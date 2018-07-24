@@ -55,9 +55,10 @@ Installing FreeIPA.
 yum install ipa-server
 ```
 
-Installing FreeIPA
+Run the installation script for the Identity Management server.
 
 ```bash
-
+ipa-server-install
 ```
+
 # EasyBuild
