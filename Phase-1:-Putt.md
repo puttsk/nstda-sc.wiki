@@ -14,7 +14,7 @@ yum install ntp
 restrict 10.227.2.0 mask 255.255.255.0 nomodify notrap
 ```
 
-**NTP Client**: Add following line in `/etc/ntp.conf` to set NTP server to <NTP server> and disable internet servers. 
+**NTP Client**: Add following line in `/etc/ntp.conf` to set NTP server to `<NTP server IP>` and disable internet servers. 
 
 ```
 server <NTP server IP> iburst
