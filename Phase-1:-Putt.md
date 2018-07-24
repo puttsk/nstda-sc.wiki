@@ -49,4 +49,10 @@ firewall-cmd --reload
 
 # LDAP
 
+Installing FreeIPA.
+
+```bash
+yum install ipa-server
+```
+
 # EasyBuild
