@@ -38,6 +38,7 @@ Check `ntp`
 ```bash
 ntpq -p
 ntpdate -d <NTP server IP>
+ntpdate -u <NTP server IP>
 ```
 Enable firewall on the server 
 
