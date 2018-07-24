@@ -55,4 +55,9 @@ Installing FreeIPA.
 yum install ipa-server
 ```
 
+Installing FreeIPA
+
+```bash
+
+```
 # EasyBuild
