@@ -101,6 +101,33 @@ iptables -L -n -v
 
 ### Troubleshooting
 
+**Error**: Cannot login using LDAP user
+
+In `/var/log/krb5kdc.log`
+
+> ```
+> Jul 24 17:03:29 nstdahpc03 krb5kdc[6428](info): preauth (encrypted_challenge) verify failure: Incorrect password in encrypted challenge
+> ```
+
+In `/var/log/messages`
+
+> ```
+> Jul 24 17:03:29 nstdahpc03 [sssd[krb5_child[6902]]]: Preauthentication failed
+> ```
+
+
+Disable these lines in `/etc/ssh/sshd_config` 
+
+```
+# AllowUsers ...
+```
+And then restart `sshd` service.
+
+```
+systemctl restart sshd
+systemctl status sshd
+```
+
 **Error**: IPv6 stack is enabled in the kernel but there is no interface that has ::1 address assigned.
 
 > ``` 
