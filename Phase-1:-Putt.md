@@ -47,7 +47,7 @@ firewall-cmd --add-service=ntp --permanent
 firewall-cmd --reload
 ```
 
-# LDAP
+# FreeIPA
 
 Installing FreeIPA.
 
@@ -60,5 +60,17 @@ Run the installation script for the Identity Management server.
 ```bash
 ipa-server-install
 ```
+
+> Possible errors: 
+> ``` 
+> ipa.ipapython.install.cli.install_tool(CompatServerMasterInstall): ERROR    IPv6 stack is enabled in the kernel but there is no interface that has ::1 address assigned. Add ::1 address resolution to 'lo' interface. You might need to enable IPv6 on the interface 'lo' in sysctl.conf.
+> ipa.ipapython.install.cli.install_tool(CompatServerMasterInstall): ERROR    The ipa-server-install command failed. See /var/log/ipaserver-install.log for more information
+> ```
+> Fix: Enable IPv6 using commands
+> ```
+> sysctl net.ipv6.conf.all.disable_ipv6=0
+> sysctl net.ipv6.conf.lo.disable_ipv6=0
+> ```
+
 
 # EasyBuild
