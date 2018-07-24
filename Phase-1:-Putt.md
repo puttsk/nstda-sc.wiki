@@ -47,9 +47,17 @@ firewall-cmd --add-service=ntp --permanent
 firewall-cmd --reload
 ```
 
+ Check firewall setting
+```bash
+firewall-cmd --list-all
+iptables -L -n -v
+```
+
 # FreeIPA
 
-Installing FreeIPA.
+## Installing IPA server
+
+Installing IPA server
 
 ```bash
 yum install ipa-server
@@ -68,7 +76,24 @@ Run the installation script for the Identity Management server.
 ipa-server-install
 ```
 
-## Troubleshooting
+Update firewall setting
+
+```bash
+firewall-cmd --add-service=http --permanent                # 80/TCP
+firewall-cmd --add-service=kerberos --permanent            # 88/TCP 88/UDP
+firewall-cmd --add-service=kpasswd --permanent             # 464/TCP 464/UDP
+firewall-cmd --add-service=ldap --permanent                # 389/TCP
+firewall-cmd --add-service=ntp --permanent                 # 123/UDP
+firewall-cmd --reload
+```
+
+ Check firewall setting
+```bash
+firewall-cmd --list-all
+iptables -L -n -v
+```
+
+### Troubleshooting
 
 **Error**: IPv6 stack is enabled in the kernel but there is no interface that has ::1 address assigned.
 
@@ -92,5 +117,13 @@ sysctl net.ipv6.conf.lo.disable_ipv6=0
 10.227.2.29 nstdahpc03.nstda.or.th
 ```
 The format must be `<hostname>.<domain_name>`.
+
+## Installing IPA client
+
+Installing IPA server
+
+```bash
+yum install ipa-client
+```
 
 # EasyBuild
