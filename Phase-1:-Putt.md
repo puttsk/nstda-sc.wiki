@@ -55,22 +55,42 @@ Installing FreeIPA.
 yum install ipa-server
 ```
 
+Add hostname to `/etc/hosts/` on both server and client. The format must be `<hostname>.<domain_name>`.
+
+```
+10.227.2.28 nstdahpc03.nstda.or.th
+10.227.2.29 nstdahpc04.nstda.or.th
+```
+
 Run the installation script for the Identity Management server.
 
 ```bash
 ipa-server-install
 ```
 
-> Possible errors: 
+## Troubleshooting
+
+**Error**: IPv6 stack is enabled in the kernel but there is no interface that has ::1 address assigned.
+
 > ``` 
 > ipa.ipapython.install.cli.install_tool(CompatServerMasterInstall): ERROR    IPv6 stack is enabled in the kernel but there is no interface that has ::1 address assigned. Add ::1 address resolution to 'lo' interface. You might need to enable IPv6 on the interface 'lo' in sysctl.conf.
-> ipa.ipapython.install.cli.install_tool(CompatServerMasterInstall): ERROR    The ipa-server-install command failed. See /var/log/ipaserver-install.log for more information
-> ```
-> Fix: Enable IPv6 using commands
-> ```
-> sysctl net.ipv6.conf.all.disable_ipv6=0
-> sysctl net.ipv6.conf.lo.disable_ipv6=0
 > ```
 
+**Fix**: Enable IPv6 using commands
+```
+sysctl net.ipv6.conf.all.disable_ipv6=0
+sysctl net.ipv6.conf.lo.disable_ipv6=0
+```
+**Error**: Invalid hostname '\<hostname\>', must be fully-qualified.
+
+> ```
+> ipa.ipapython.install.cli.install_tool(CompatServerMasterInstall): ERROR    Invalid hostname 'nstdahpc03', must be fully-qualified.
+> ```
+
+**Fix**: Add domain to `/etc/hosts` file. For example. 
+```
+10.227.2.29 nstdahpc03.nstda.or.th
+```
+The format must be `<hostname>.<domain_name>`.
 
 # EasyBuild
