@@ -9,8 +9,8 @@
 | NAME      | IP | CPU          | RAM  | Disk  | Allocate |
 | --------- |:-------------:| -----:|:-------------:| :-------------:| :-------------:| 
 | DGX101| 10.227.2.50 (TEMP) | 80 core | 512GB | 480 GB - OS, 7TB - DATA | GBSI - Parabiks |
-| DGX102| 10.227.2.50 (TEMP) | 80 core | 512GB | 480 GB - OS, 7TB - DATA | GBSI - Parabiks|
-| DGX103| 10.227.2.50 (TEMP) | 80 core | 512GB | 480 GB - OS, 7TB - DATA | Free |
+| DGX102| 10.227.2.52 (TEMP) | 80 core | 512GB | 480 GB - OS, 7TB - DATA | GBSI - Parabiks|
+| DGX103| 10.227.2.54 (TEMP) | 80 core | 512GB | 480 GB - OS, 7TB - DATA | Free |
 
 ## User 
 | user       | uid | gid          | home directory  | default run|
