@@ -38,3 +38,24 @@ https://ngc.nvidia.com/registry/
 mv /home/kittithorn /raid/home/kittithorn
 usermod -d /raid/home/kittithorn kittithorn
 ```
+
+* Create new user with ssh publickey
+```bash
+youruser= your user (e.g. kittithorn)
+pubkey=your publickey (e.g. ssh-rsa.....)
+
+sudo su -
+mkdir -p /home/$youruser/.ssh
+useradd -d /home/$youruser -m $youruser -G sudo,docker,nvidia-docker
+echo '$youruser    ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
+sed -i -e 's/home\/$youruser:\/bin\/sh/home\/$youruser:\/bin\/bash/' /etc/passwd
+sed -i -e 's/home\/$youruser:/home\/$youruser:\/bin\/bash/' /etc/passwd
+echo $pubkey > /home/$youruser/.ssh/authorized_keys
+chown -R $youruser:$youruser /home/$youruser
+sed -i -e '$s/$/ $youruser/' /etc/ssh/sshd_config
+
+!!!check /etc/ssh/sshd_config AllowUsers must not have contain a newline before $youruser
+
+/etc/init.d/ssh restart
+```
+
