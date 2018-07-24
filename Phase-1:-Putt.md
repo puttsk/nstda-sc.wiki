@@ -80,6 +80,7 @@ Update firewall setting
 
 ```bash
 firewall-cmd --add-service=http --permanent                # 80/TCP
+firewall-cmd --add-service=https --permanent               # 443/TCP
 firewall-cmd --add-service=kerberos --permanent            # 88/TCP 88/UDP
 firewall-cmd --add-service=kpasswd --permanent             # 464/TCP 464/UDP
 firewall-cmd --add-service=ldap --permanent                # 389/TCP
@@ -124,6 +125,12 @@ Installing IPA server
 
 ```bash
 yum install ipa-client
+```
+
+Setup client
+
+```bash
+ipa-client-install --server nstdahpc03.nstda.or.th --domain nstda.or.th --ntp-server nstdahpc03.nstda.or.th
 ```
 
 # EasyBuild
