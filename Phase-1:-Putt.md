@@ -25,7 +25,6 @@ server <NTP server IP> iburst
 
 ```
 
-
 Start `ntp` service
 
 ```bash
@@ -38,6 +37,13 @@ Check `ntp`
 
 ```bash
 ntpq -p
+ntpdate -d <NTP server IP>
+```
+Enable firewall on the server 
+
+```bash
+firewall-cmd --add-service=ntp --permanent
+firewall-cmd --reload
 ```
 
 # LDAP
