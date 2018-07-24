@@ -79,6 +79,11 @@ ipa-server-install
 Update firewall setting
 
 ```bash
+firewall-cmd --add-service=freeipa-ldaps --permanent
+firewall-cmd --reload
+```
+
+```bash
 firewall-cmd --add-service=http --permanent                # 80/TCP
 firewall-cmd --add-service=https --permanent               # 443/TCP
 firewall-cmd --add-service=kerberos --permanent            # 88/TCP 88/UDP
