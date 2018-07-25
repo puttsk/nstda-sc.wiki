@@ -104,9 +104,3 @@ systemctl enable slurmdbd
 systemctl start slurmdbd
 systemctl status slurmdbd
 ```
-
-Create user `slurm` 
-
-```bash
-adduser slurm
-```
