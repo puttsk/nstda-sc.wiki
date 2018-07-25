@@ -104,3 +104,25 @@ systemctl enable slurmdbd
 systemctl start slurmdbd
 systemctl status slurmdbd
 ```
+
+## Troubleshooting
+
+* Log location: `/var/log/slurmctld.log`
+
+* Possible missing files/directory
+  * `/var/lib/slurm`
+  * `/var/run/slurmctld.pid`
+  * `/var/spool/slurm/ctld`
+
+  Change ownership using
+
+  ```bash
+  chown -R slurm:slurm <file>
+  ```
+
+* Installing example configuration (`slurm.conf`)
+
+  ```
+  rpm --install slurm-example-configs-17.11.8-1.el7.x86_64.rpm
+  ```
+
