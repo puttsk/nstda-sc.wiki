@@ -113,6 +113,6 @@ ipa-client-install --server nstdahpc03.nstda.or.th --domain nstda.or.th --ntp-se
 
 # Add sudoer
 
-1. Add user using IPA UI (https://<host>/ipa/ui/)
+1. Add user using IPA UI (https://\<host\>/ipa/ui/)
 2. Add sudo rules in IPA UI in policy > sudo > sudo rules
 3. Enable in console using `ipa sudorule-enable <rule_name>` command
