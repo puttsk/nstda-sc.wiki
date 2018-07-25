@@ -59,3 +59,93 @@ sed -i -e '$s/$/ $youruser/' /etc/ssh/sshd_config
 /etc/init.d/ssh restart
 ```
 
+# Authentication
+## FreeIPA
+
+### Authentication server 
+
+
+https://www.digitalocean.com/community/tutorials/how-to-configure-a-freeipa-client-on-centos-7
+
+```bash
+docker stop freeipa-server-container
+docker rm freeipa-server-container
+
+docker run -d -it --name freeipa-server-container -ti \
+-h nstdahpc10.hpc.nci.or.th \
+--privileged \
+--tmpfs /run --tmpfs /tmp \
+-e PASSWORD=Secret123 \
+-v $(pwd)/data:/data:Z \
+-e IPA_SERVER_IP=10.227.2.36 -p 53:53/udp -p 53:53 \
+-p 80:80 -p 443:443 -p 389:389 -p 636:636 -p 88:88 -p 464:464 \
+-p 88:88/udp -p 464:464/udp -p 123:123/udp -p 7389:7389 \
+-p 9443:9443 -p 9444:9444 -p 9445:9445 \
+freeipa/freeipa-server
+
+```
+
+* Config DNS
+
+10.227.2.36  A nstdahpc10.hpc.nci.or.th
+10.227.2.37  A nstdahpc11.hpc.nci.or.th
+
+### Client
+echo "nameserver 10.227.2.36" > /etc/resolv.conf 
+ipa-client-install --mkhomedir
+
+
+## Ldap
+
+### Authentication server 
+
+```bash
+#!/bin/bash -e
+
+docker stop ldap-service phpldapadmin-service
+docker rm ldap-service phpldapadmin-service
+
+docker run --name ldap-service --hostname ldap-service -p 389:389 -p 636:636 --detach osixia/openldap:latest
+docker run --name phpldapadmin-service --hostname phpldapadmin-service --link ldap-service:ldap-host --env PHPLDAPADMIN_LDAP_HOSTS=ldap-host -p 80:80 -p 443:443 --detach osixia/phpldapadmin:latest
+
+PHPLDAP_IP=$(docker inspect -f "{{ .NetworkSettings.IPAddress }}" phpldapadmin-service)
+
+echo "Go to: https://$PHPLDAP_IP"
+echo "Login DN: cn=admin,dc=example,dc=org"
+echo "Password: admin"
+
+```
+
+### Client
+
+```bash
+yum install -y nss-pam-ldapd nscd
+authconfig-tui
+```
+
+## Google Authenticator
+
+### Client
+
+```bash
+yum install google-authenticator
+google-authenticator
+echo "auth required pam_google_authenticator.so nullok" >> /etc/pam.d/sshd
+sed -i -e 's/ChallengeResponseAuthentication no/ChallengeResponseAuthentication yes/g' /etc/ssh/sshd_config
+systemctl restart sshd.service
+```
+
+# Comparison Chart
+
+| Issue | Local | ldap  | FreeIPA  | TACACS+  | Active Directory |
+| --------- |:-------------:| -----:|:-------------:| :-------------:| :-------------:| 
+| Web interface| None | Openldapadmin | Bundle | N/A| Bundle |
+| Complexity | OpenSSH server, PAM | N/A | N/A| N/A| N/A |
+| Account management | Single server | N/A | N/A| N/A| N/A |
+| Admin skill stack | Linux | Linux | Linux | Network, Linux | Windows |
+| Authentication method | sshd | sshd+pam | sshd+pam | sshd+pam | sshd+pam |
+| PKI | yes | N/A | yes | N/A| N/A |
+| OTP | Google Authenticator with password | N/A | N/A| N/A| N/A |
+| Client configuration | no client | libpam ldap | freeIPA Agent | N/A| N/A |
+| Server Requirement | no server | openldap  | 389 Directory Server, MIT Kerberos, NTP, DNS, Dogtag certificate system, SSSD | TaCACS+ Server license | Windows AD DS service|
+
