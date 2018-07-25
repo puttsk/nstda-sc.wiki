@@ -87,12 +87,15 @@ freeipa/freeipa-server
 
 * Config DNS
 
-10.227.2.36  A nstdahpc10.hpc.nci.or.th
-10.227.2.37  A nstdahpc11.hpc.nci.or.th
+1. 10.227.2.36  A nstdahpc10.hpc.nci.or.th
+2. 10.227.2.37  A nstdahpc11.hpc.nci.or.th
 
 ### Client
+```bash
 echo "nameserver 10.227.2.36" > /etc/resolv.conf 
 ipa-client-install --mkhomedir
+
+```
 
 
 ## Ldap
