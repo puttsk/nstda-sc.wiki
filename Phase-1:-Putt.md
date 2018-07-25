@@ -26,17 +26,27 @@ rpmbuild -tb --clean munge-0.5.13.tar.xz
 rpm -ivh munge-0.5.13-1.el7.x86_64.rpm munge-libs-0.5.13-1.el7.x86_64.rpm
 ```
 
-Create MUNGE credential in `/etc/munge/munge.key`
+Create MUNGE credential in `/etc/munge/munge.key` 
 
 ```bash
 dd if=/dev/urandom bs=1 count=1024 > /etc/munge/munge.key 
 ```
+
+This file should be permissioned `400` and owned by the user that the munged daemon will run as. Securely propagate this file (e.g., via ssh) to all other hosts within the same security realm.
 
 Start MUNGE daemon
 
 ```bash
 systemctl start munge
 systemctl status munge
+```
+
+Testing installation 
+```
+munge -n
+munge -n | unmunge
+munge -n | ssh <host> unmunge
+remunge
 ```
 
 # FreeIPA
