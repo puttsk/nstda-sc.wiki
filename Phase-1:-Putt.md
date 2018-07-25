@@ -16,14 +16,14 @@ wget https://github.com/dun/munge/releases/download/munge-0.5.13/munge-0.5.13.ta
 Install dependencies for MUNGE
 
 ```bash
-yum install gcc bzip2-devel openssl-devel zlib-devel
+yum install gcc gcc-c++ bzip2-devel openssl-devel zlib-devel
 ```
 
 Build rpm files and install 
 
 ```bash
 rpmbuild -tb --clean munge-0.5.13.tar.xz 
-rpm -ivh munge-0.5.13-1.el7.x86_64.rpm munge-libs-0.5.13-1.el7.x86_64.rpm
+rpm -ivh munge-0.5.13-1.el7.x86_64.rpm munge-libs-0.5.13-1.el7.x86_64.rpm munge-devel-0.5.13-1.el7.x86_64.rpm 
 ```
 
 Create MUNGE credential in `/etc/munge/munge.key` 
@@ -47,6 +47,29 @@ munge -n
 munge -n | unmunge
 munge -n | ssh <host> unmunge
 remunge
+```
+## Install SLURM
+
+Download SLURM and untar
+
+```bash
+wget https://download.schedmd.com/slurm/slurm-17.11.8.tar.bz2
+tar --bzip -x -f slurm-17.11.8.tar.bz2
+```
+
+Install dependencies
+
+```bash
+yum install readline-devel perl-ExtUtils-MakeMaker pam-devel
+yum install hwloc hwloc-devel                                   # For cgroup Task Affinity
+yum install mysql++-devel                                       # MySQL accounting
+yum install lua-devel                                           # Lua support
+```
+
+Build and install SLURM rpm package
+
+```bash
+rpmbuild -ta slurm-17.11.8.tar.bz2 
 ```
 
 # FreeIPA
