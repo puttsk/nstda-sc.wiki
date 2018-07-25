@@ -8,10 +8,22 @@ Install `rpmbuild`
 yum install rpm-build
 ```
 
+Download MUNGE
+```
+wget https://github.com/dun/munge/releases/download/munge-0.5.13/munge-0.5.13.tar.xz
+```
+
 Install dependencies for MUNGE
 
 ```bash
-yum install bzip2-devel openssl-devel zlib-devel
+yum install gcc bzip2-devel openssl-devel zlib-devel
+```
+
+Build rpm files and install 
+
+```bash
+rpmbuild -tb --clean munge-0.5.13.tar.xz 
+rpm -ivh munge-0.5.13-1.el7.x86_64.rpm munge-libs-0.5.13-1.el7.x86_64.rpm
 ```
 
 # FreeIPA
