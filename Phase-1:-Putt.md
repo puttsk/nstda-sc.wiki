@@ -103,7 +103,12 @@ rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-slurmdbd-17.11.8-1.el7.x86_64
 systemctl enable slurmdbd
 systemctl start slurmdbd
 systemctl status slurmdbd
+```
 
+Create user `slurm` 
+
+```bash
+adduser slurm
 ```
 
 # FreeIPA
