@@ -105,6 +105,13 @@ systemctl start slurmdbd
 systemctl status slurmdbd
 ```
 
+Add SLURM port to firewall
+
+```bash
+firewall-cmd --add-port 6817/tcp
+firewall-cmd --add-port 6818/tcp
+```
+
 ## Troubleshooting
 
 * Log location: `/var/log/slurmctld.log`
