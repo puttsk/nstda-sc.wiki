@@ -87,7 +87,7 @@ systemctl status slurmctld
 **Compute Node**: Installation
 
 ```bash
-rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-perlapi-17.11.8-1.el7.x86_64.rpm slurm-slurmd-17.11.8-1.el7.x86_64.rpm 
+rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-perlapi-17.11.8-1.el7.x86_64.rpm slurm-slurmd-17.11.8-1.el7.x86_64.rpm slurm-pam_slurm-17.11.8-1.el7.x86_64.rpm 
 
 systemctl enable slurmd
 systemctl start slurmd
