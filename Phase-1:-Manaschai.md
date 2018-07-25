@@ -18,6 +18,7 @@ Follow [this tutorial](https://www.slothparadise.com/how-to-install-slurm-on-cen
 2. Download [nhc-1.4.2](https://github.com/mej/nhc/releases/download/1.4.2/lbnl-nhc-1.4.2-1.el7.noarch.rpm) and install using `rpm -i lbnl-nhc-1.4.2-1.el7.noarch.rpm` 
 3. `yum install mariadb-server mariadb-devel -y`
 4. Create munge group and user 
-```ipa group-add munge
+```
+ipa group-add munge
 ipa user-add --gidnumber=GID_MUNGE --homedir="/var/lib/munge" --noprivate
 ```
