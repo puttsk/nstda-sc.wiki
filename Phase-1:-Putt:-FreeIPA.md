@@ -1,6 +1,4 @@
-# FreeIPA
-
-## Installing IPA server
+# Installing IPA server
 
 Installing IPA server
 
@@ -45,7 +43,7 @@ firewall-cmd --list-all
 iptables -L -n -v
 ```
 
-### Troubleshooting
+## Troubleshooting
 
 **Error**: Cannot login using LDAP user
 
@@ -97,7 +95,7 @@ sysctl net.ipv6.conf.lo.disable_ipv6=0
 ```
 The format must be `<hostname>.<domain_name>`.
 
-## Installing IPA client
+# Installing IPA client
 
 Installing IPA server
 
@@ -116,3 +114,14 @@ ipa-client-install --server nstdahpc03.nstda.or.th --domain nstda.or.th --ntp-se
 1. Add user using IPA UI (https://\<host\>/ipa/ui/)
 2. Add sudo rules in IPA UI in policy > sudo > sudo rules
 3. Enable in console using `ipa sudorule-enable <rule_name>` command
+
+# Auto create home directory for new user
+
+* The `--mkhomedir` option can be used with the `ipa-client-install` command. While this is possible for clients, this option is not available to servers when they are set up.
+
+* The `pam_oddjob_mkhomedir` module can be enabled using the system's `authconfig` command. 
+
+  ```
+  authconfig --enablemkhomedir --update
+  ``` 
+  This option can be used for both server and client machines post-installation.
