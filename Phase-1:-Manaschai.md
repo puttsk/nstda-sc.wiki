@@ -16,5 +16,4 @@ By following [Putt's IPA installation manual](./Phase-1:-Putt:-FreeIPA), IPA ser
 Follow [this tutorial](https://www.slothparadise.com/how-to-install-slurm-on-centos-7-cluster/). The following are steps taken to install SLURM service.
 1. Install `yum install wget -y`
 2. Download [nhc-1.4.2](https://github.com/mej/nhc/releases/download/1.4.2/lbnl-nhc-1.4.2-1.el7.noarch.rpm) and install using `rpm -i lbnl-nhc-1.4.2-1.el7.noarch.rpm` 
-`yum install mariadb-server mariadb-devel -y`
-3. 
+3. `yum install mariadb-server mariadb-devel -y`
