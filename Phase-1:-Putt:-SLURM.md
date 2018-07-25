@@ -109,7 +109,8 @@ Add SLURM port to firewall
 
 ```bash
 firewall-cmd --add-port 6817/tcp
-firewall-cmd --add-port 6818/tcp
+firewall-cmd --add-port 6818/tcp 
+firewall-cmd --add-port 60001-63000/tcp          # If set SrunPortRange=60001-63000
 ```
 
 ## Troubleshooting
