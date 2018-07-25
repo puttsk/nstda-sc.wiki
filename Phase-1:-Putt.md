@@ -60,16 +60,37 @@ tar --bzip -x -f slurm-17.11.8.tar.bz2
 Install dependencies
 
 ```bash
-yum install readline-devel perl-ExtUtils-MakeMaker pam-devel
-yum install hwloc hwloc-devel                                   # For cgroup Task Affinity
-yum install mysql++-devel                                       # MySQL accounting
-yum install lua-devel                                           # Lua support
+yum install readline-devel perl-ExtUtils-MakeMaker 
+yum install pam-devel                              # PAM support 
+yum install hwloc hwloc-devel                      # cgroup Task Affinity
+yum install mysql++-devel                          # MySQL accounting
+yum install lua-devel                              # Lua support
+yum install man2html                               # Documentation           
 ```
 
 Build and install SLURM rpm package
 
 ```bash
 rpmbuild -ta slurm-17.11.8.tar.bz2 
+```
+
+**Head Node**: Installation
+
+```bash
+rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-perlapi-17.11.8-1.el7.x86_64.rpm slurm-slurmctld-17.11.8-1.el7.x86_64.rpm 
+```
+
+**Compute Node**: Installation
+
+```bash
+rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-perlapi-17.11.8-1.el7.x86_64.rpm slurm-slurmd-17.11.8-1.el7.x86_64.rpm 
+```
+
+
+**SlurmDBD Node**: Installation
+
+```bash
+rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-slurmdbd-17.11.8-1.el7.x86_64.rpm 
 ```
 
 # FreeIPA
