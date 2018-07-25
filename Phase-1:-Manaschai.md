@@ -24,3 +24,4 @@ ipa user-add --gidnumber=GID_MUNGE --homedir="/var/lib/munge" --noprivate
 ipa group-add slurm
 ipa user-add --gidnumber=GID_SLURM --homedir="/var/lib/slurm" --noprivate
 ```
+5. Install munge `yum install munge munge-libs munge-devel -y`
