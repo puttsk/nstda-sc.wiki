@@ -109,10 +109,13 @@ systemctl status slurmdbd
 
 * Log location: `/var/log/slurmctld.log`
 
-* Possible missing files/directory
+* Possible missing files/directories in head node
   * `/var/lib/slurm`
   * `/var/run/slurmctld.pid`
   * `/var/spool/slurm/ctld`
+
+* Possible missing files/directories in compute nodes
+  * `/var/spool/slurm/d`
 
   Change ownership using
 
