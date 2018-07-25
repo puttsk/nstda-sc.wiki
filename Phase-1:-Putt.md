@@ -78,12 +78,20 @@ rpmbuild -ta slurm-17.11.8.tar.bz2
 
 ```bash
 rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-perlapi-17.11.8-1.el7.x86_64.rpm slurm-slurmctld-17.11.8-1.el7.x86_64.rpm 
+
+systemctl enable slurmctld
+systemctl start slurmctld
+systemctl status slurmctld
 ```
 
 **Compute Node**: Installation
 
 ```bash
 rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-perlapi-17.11.8-1.el7.x86_64.rpm slurm-slurmd-17.11.8-1.el7.x86_64.rpm 
+
+systemctl enable slurmd
+systemctl start slurmd
+systemctl status slurmd
 ```
 
 
@@ -91,6 +99,11 @@ rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-perlapi-17.11.8-1.el7.x86_64.
 
 ```bash
 rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-slurmdbd-17.11.8-1.el7.x86_64.rpm 
+
+systemctl enable slurmdbd
+systemctl start slurmdbd
+systemctl status slurmdbd
+
 ```
 
 # FreeIPA
