@@ -24,7 +24,7 @@ ipa user-add --gidnumber=GID_MUNGE --homedir="/var/lib/munge" --noprivate
 ipa group-add slurm
 ipa user-add --gidnumber=GID_SLURM --homedir="/var/lib/slurm" --noprivate
 ```
-5. Install munge `yum install munge munge-libs munge-devel -y`
+5. Install munge `yum install munge munge-libs munge-devel -y` on all nodes
 6. Install rng-tools `yum install rng-tools -y`
 7. Setup secret key on server only 
 `/usr/sbin/create-munge-key -r`
@@ -34,3 +34,5 @@ chown munge: /etc/munge/munge.key
 chmod 400 /etc/munge/munge.key
 ```
 Note: I don't know what those in the 2nd box for...
+8. Distribute key `scp /etc/munge/munge.key root@10.227.2.27:/etc/munge`
+Note: I need to enable ssh access on compute node first by remove `AllowUser` lines from `/etc/ssh/sshd_conf` in compute node
