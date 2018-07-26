@@ -27,3 +27,8 @@ ipa user-add --gidnumber=GID_SLURM --homedir="/var/lib/slurm" --noprivate
 5. Install munge `yum install munge munge-libs munge-devel -y`
 6. Install rng-tools `yum install rng-tools -y`
 7. Setup secret key on server only `/usr/sbin/create-munge-key -r`
+```
+dd if=/dev/urandom bs=1 count=1024 > /etc/munge/munge.key
+chown munge: /etc/munge/munge.key
+chmod 400 /etc/munge/munge.key
+```
