@@ -1,6 +1,4 @@
-# SLURM
-
-## Install MUNGE
+# Install MUNGE
 
 Install `rpmbuild`
 
@@ -48,7 +46,7 @@ munge -n | unmunge
 munge -n | ssh <host> unmunge
 remunge
 ```
-## Install SLURM
+# Install SLURM
 
 Download SLURM and untar
 
@@ -112,7 +110,28 @@ firewall-cmd --add-port 6818/tcp
 firewall-cmd --add-port 60001-63000/tcp       # If set SrunPortRange=60001-63000
 ```
 
-## Troubleshooting
+# Setup PAM
+
+In compute node, add `pam_slurm.so` to `/etc/pam.d/sshd`. For example:
+
+```
+#%PAM-1.0
+auth       required     pam_sepermit.so
+auth       substack     password-auth
+#auth       include      postlogin
+# Used with polkit to reauthorize users in remote sessions
+#-auth      optional     pam_reauthorize.so prepare
+account    required     pam_slurm.so
+account    required     pam_nologin.so
+account    include      password-auth
+password   include      password-auth
+# pam_selinux.so close should be the first session rule
+session    required     pam_selinux.so close
+session    required     pam_loginuid.so
+...
+```
+
+# Troubleshooting
 
 * Log location: `/var/log/slurmctld.log`
 
