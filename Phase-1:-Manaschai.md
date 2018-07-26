@@ -66,10 +66,16 @@ Just in case, I also install cgroup `yum -y install libcgroup libcgroup-tools`
 3. Install rpm-build `yum install rpm-build -y`
 
 4. Build SLURM rpm 
+
 `rpmbuild -ta slurm-17.11.8.tar.bz2` 
+
 there was an error about perl util not found `perl(ExtUtils::MakeMaker) is needed by slurm-17.11.8-1.el7.x86_64`
 So I installed it using 
+
 `yum install readline-devel perl-ExtUtils-MakeMaker -y`
+
 The next error now become "Compiler not found". Since I haven't install gcc yet, I have to do it using the following commands: 
+
 `yum group install "Development Tools"`
+
 Now rpm build passed.
