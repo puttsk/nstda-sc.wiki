@@ -14,6 +14,7 @@ By following [Putt's IPA installation manual](./Phase-1:-Putt:-FreeIPA), IPA ser
 
 ## SLURM installation
 Follow [this tutorial](https://www.slothparadise.com/how-to-install-slurm-on-centos-7-cluster/). The following are steps taken to install SLURM service.
+### Install Munge
 1. Install `yum install wget -y`
 2. Download [nhc-1.4.2](https://github.com/mej/nhc/releases/download/1.4.2/lbnl-nhc-1.4.2-1.el7.noarch.rpm) and install using `rpm -i lbnl-nhc-1.4.2-1.el7.noarch.rpm` 
 3. `yum install mariadb-server mariadb-devel -y`
@@ -36,3 +37,34 @@ chmod 400 /etc/munge/munge.key
 Note: I don't know what those in the 2nd box for...
 8. Distribute key `scp /etc/munge/munge.key root@10.227.2.27:/etc/munge`
 Note: I need to enable ssh access on compute node first by remove `AllowUser` lines from `/etc/ssh/sshd_conf` in compute node
+9. SSH into every node and modify permission and start munge service
+```
+ssh 10.227.2.27
+chown -R munge: /etc/munge/ /var/log/munge/
+chmod 0700 /etc/munge/ /var/log/munge/
+```
+```
+systemctl enable munge
+systemctl start munge
+```
+Then test munge as follows:
+```
+munge -n
+munge -n | unmunge
+munge -n | ssh 10.227.2.27 unmunge
+remunge
+```
+### Install SLURM
+1. Install libraries:
+```
+yum install openssl openssl-devel pam-devel numactl numactl-devel hwloc hwloc-devel lua lua-devel readline-devel rrdtool-devel ncurses-devel man2html libibmad libibumad -y
+```
+Just in case, I also install cgroup `yum -y install libcgroup libcgroup-tools`
+2. Download SLURM from `wget https://download.schedmd.com/slurm/slurm-17.11.8.tar.bz2`
+3. Install rpm-build `yum install rpm-build -y`
+4. Build SLURM rpm `rpmbuild -ta slurm-17.11.8.tar.bz2`, which there was an error about perl util not found
+`perl(ExtUtils::MakeMaker) is needed by slurm-17.11.8-1.el7.x86_64`
+So I installed it using `yum install readline-devel perl-ExtUtils-MakeMaker -y`.
+The next error now become "Compiler not found". Since I haven't install gcc yet, I have to do it using the following commands: 
+`yum group install "Development Tools"`
+Now rpm build passed.
