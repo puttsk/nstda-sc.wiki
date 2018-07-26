@@ -60,8 +60,11 @@ remunge
 yum install openssl openssl-devel pam-devel numactl numactl-devel hwloc hwloc-devel lua lua-devel readline-devel rrdtool-devel ncurses-devel man2html libibmad libibumad -y
 ```
 Just in case, I also install cgroup `yum -y install libcgroup libcgroup-tools`
+
 2. Download SLURM from `wget https://download.schedmd.com/slurm/slurm-17.11.8.tar.bz2`
+
 3. Install rpm-build `yum install rpm-build -y`
+
 4. Build SLURM rpm `rpmbuild -ta slurm-17.11.8.tar.bz2`, which there was an error about perl util not found
 `perl(ExtUtils::MakeMaker) is needed by slurm-17.11.8-1.el7.x86_64`
 So I installed it using `yum install readline-devel perl-ExtUtils-MakeMaker -y`.
