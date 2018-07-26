@@ -71,3 +71,42 @@ So I installed it using `yum install readline-devel perl-ExtUtils-MakeMaker -y`.
 yum group install "Development Tools"
 ```
 After that, rpm build passed.
+
+6. Do the following
+**Head Node**: Installation
+
+```bash
+rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-perlapi-17.11.8-1.el7.x86_64.rpm slurm-slurmctld-17.11.8-1.el7.x86_64.rpm 
+
+systemctl enable slurmctld
+systemctl start slurmctld
+systemctl status slurmctld
+```
+
+**Compute Node**: Installation
+
+```bash
+rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-perlapi-17.11.8-1.el7.x86_64.rpm slurm-slurmd-17.11.8-1.el7.x86_64.rpm slurm-pam_slurm-17.11.8-1.el7.x86_64.rpm 
+
+systemctl enable slurmd
+systemctl start slurmd
+systemctl status slurmd
+```
+
+**SlurmDBD Node**: Installation
+
+```bash
+rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-slurmdbd-17.11.8-1.el7.x86_64.rpm 
+
+systemctl enable slurmdbd
+systemctl start slurmdbd
+systemctl status slurmdbd
+```
+
+Add SLURM port to firewall
+
+```bash
+firewall-cmd --add-port 6817/tcp
+firewall-cmd --add-port 6818/tcp 
+firewall-cmd --add-port 60001-63000/tcp       # If set SrunPortRange=60001-63000
+```
