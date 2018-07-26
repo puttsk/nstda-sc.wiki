@@ -72,7 +72,8 @@ yum group install "Development Tools"
 ```
 After that, rpm build passed.
 
-6. Do the following
+6. Do the following steps from [Putt's](.//Phase-1:-Putt:-FreeIPA)
+
 **Head Node**: Installation
 
 ```bash
