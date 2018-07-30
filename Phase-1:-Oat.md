@@ -45,7 +45,29 @@ systemctl status rngd -l         # -l to see full logs when failed
   --hostname=nstdahpc07.nstda.or.th \ # Fully qualified name of this host (FQDN) 
   --no-host-dns                      # Do not use DNS for hostname lookup during installation
 ```
-Might got IPv6 Error which fixed by enable IPv6. see Troubleshooting
+Might got IPv6 Error which fixed by enable IPv6. see Troubleshooting.
+Waiting for almost ten minutes. You should see this following suggestion.
+```
+Setup complete
+
+Next steps:
+        1. You must make sure these network ports are open:
+                TCP Ports:
+                  * 80, 443: HTTP/HTTPS
+                  * 389, 636: LDAP/LDAPS
+                  * 88, 464: kerberos
+                UDP Ports:
+                  * 88, 464: kerberos
+                  * 123: ntp
+
+        2. You can now obtain a kerberos ticket using the command: 'kinit admin'
+           This ticket will allow you to use the IPA tools (e.g., ipa user-add)
+           and the web user interface.
+
+Be sure to back up the CA certificates stored in /root/cacert.p12
+These files are required to create replicas. The password for these
+files is the Directory Manager password
+```
 
 ### Troubleshooting
 * RNG fail can't init entropy source. need to modified `/usr/lib/systemd/system/rngd.service`
