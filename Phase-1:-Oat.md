@@ -37,6 +37,14 @@ systemctl status rngd -l         # -l to see full logs when failed
 ### FreeIPA (Server) #Installation
 ```
 ipa-server-install \
+  --ds-password=DM_PASSWORD \
+  --admin-password=ADMIN_PASSWORD \
+  --ip-address=10.227.2.32 \
+  --domain=nstdahpc07.nstda.or.th \
+  --realm=NSTDAHOC07.NSTDA.OR.TH \
+  --hostname=nstdahpc07.nstda.or.th \
+  --no-host-dns
+
 Basic options:
     -p DM_PASSWORD, --ds-password=DM_PASSWORD
                         Directory Manager password
@@ -61,7 +69,7 @@ Basic options:
 
 ```
 ### Troubleshooting
-* RNG fail can't init entropy source modified `/usr/lib/systemd/system/rngd.service`
+* RNG fail can't init entropy source. need to modified `/usr/lib/systemd/system/rngd.service`
   to point to `/dev/urandom`. <br/> `ExecStart=/sbin/rngd -f -r /dev/urandom` then run `systemctl daemon-reload` and start service again.
 
 
