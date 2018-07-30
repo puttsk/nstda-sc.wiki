@@ -25,7 +25,7 @@ iptables -L -n -v
 `# dig +short ipa.example.org A` should get `your_server_ipv4`<br/>
 `# dig +short -x your_server_ipv4` should get `ipa.example.org`
 
-Due to FreeIPA requires a lot of random data for the cryptographic operation (Especially when working on VM)
+Due to FreeIPA requires a lot of random data for the cryptographic operation. (Especially required when working on VM)
 ```
 yum install rng-tools -y
 ```
