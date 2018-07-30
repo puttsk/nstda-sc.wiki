@@ -1,14 +1,15 @@
 # Ideas Notes
 DNS server seems to play a big role here especially if we also aim for provision a kind of service like
 1. `Spark On Demand` (Exciting about this)
-2. `Kubernete Compute Node On Demand` (Really Exciting about this) - salloc some computing power from `HPC` to join Ordinary `K8s` cluster just for a period of time. K8s Node-level scaling Like this has been done by many big cloud providers. 
-   `Pachyderm` or many applications try to utilizes computing power via `k8s` as a single unit of resource.
+2. `Kubernete Compute Node On Demand` (Really Exciting about this) - salloc some computing power from `HPC` to join Ordinary `K8s` cluster just for a period of time. K8s Node-level scaling, called `Autoscaler`, Like this has been done by many big cloud providers. 
+   and `Pachyderm` or many applications try to utilizes computing power via `k8s` as a single unit of resource.
 ### Benefits (K8s Compute Node On Demand) --need-poc
-  In Pachyderm point of view don't need to change anything their resource just got scale up or down depend on admin.
-  In Kubernete point of view also don't need to adaped anything too. cause it's feel like we just got another<br/>
-  bare-metal machine -> install kubelet -> then join to our exisiting k8s cluster. <br/>
-  In Slurm point of view is nothing but allocate nodes as need. <br/>
-  In Sbatch or Job script a bit trickier than other. <br/>
+ * In Pachyderm point of view, don't need to change anything. <br/> 
+&nbsp;&nbsp;&nbsp;Their resource just got scale up or down depend on admin.
+ * In Kubernete point of view also don't need to adaped anything too. cause it's feel like we just got another<br/>
+&nbsp;&nbsp;&nbsp;bare-metal machine -> install kubelet -> then join to our exisiting k8s cluster. <br/>
+ * In Slurm point of view is nothing but allocate nodes as need. <br/>
+ * In Sbatch or Job script a bit trickier than other. expose their node as Worker service. may be a lot communication between these node and k8s cluster<br/>
 [Challenge of Runnning Mixed workloads](https://kubernetes.io/blog/2017/08/kubernetes-meets-high-performance/)
 
 
