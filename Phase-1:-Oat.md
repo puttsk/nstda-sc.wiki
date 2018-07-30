@@ -36,36 +36,23 @@ systemctl status rngd -l         # -l to see full logs when failed
 ```
 ### FreeIPA (Server) #Installation
 ```
-ipa-server-install \
-  --ds-password=DM_PASSWORD \
-  --admin-password=ADMIN_PASSWORD \
-  --ip-address=10.227.2.32 \
-  --domain=nstdahpc07.nstda.or.th \
-  --realm=NSTDAHOC07.NSTDA.OR.TH \
-  --hostname=nstdahpc07.nstda.or.th \
-  --no-host-dns
-
-Basic options:
-    -p DM_PASSWORD, --ds-password=DM_PASSWORD
-                        Directory Manager password
-    -a ADMIN_PASSWORD, --admin-password=ADMIN_PASSWORD
-                        admin user kerberos password
-    --ip-address=IP_ADDRESS
-                        Master Server IP Address. This option can be used
-                        multiple times
-    -n DOMAIN_NAME, --domain=DOMAIN_NAME
-                        primary DNS domain of the IPA deployment (not
-                        necessarily related to the current hostname)
-    -r REALM_NAME, --realm=REALM_NAME
-                        Kerberos realm name of the IPA deployment (typically
-                        an upper-cased name of the primary DNS domain)
-    --hostname=HOST_NAME
-                        fully qualified name of this host
-    --ca-cert-file=FILE
-                        File containing CA certificates for the service
-                        certificate files
-    --no-host-dns       Do not use DNS for hostname lookup during installation
-
+(space)ipa-server-install \          # add space before cmd to provide inline-password without showing on history
+  --ds-password=DM_PASSWORD \        # Directory Manager Account (for low-level operation)
+  --admin-password=ADMIN_PASSWORD \  # Admin Account
+  --ip-address=10.227.2.32 \         # Master Server IP Address
+  --domain=nstdahpc07.nstda.or.th \  # Primary DNS domain of the IPA deploymen
+  --realm=NSTDAHOC07.NSTDA.OR.TH \   # Kerberos realm name of the IPA deployment
+  --hostname=nstdahpc07.nstda.or.th \ # Fully qualified name of this host (FQDN) 
+  --no-host-dns                      # Do not use DNS for hostname lookup during installation
+```
+Got Error IPv6 need to be enabled.
+> ipa.ipapython.install.cli.install_tool(CompatServerMasterInstall): ERROR    IPv6 stack is enabled in the kernel but there is no interface that has ::1 address assigned. Add ::1 address resolution to 'lo' interface. You might need to enable IPv6 on the interface 'lo'in sysctl.conf.
+```
+Enable IPv6
+```
+sysctl net.ipv6.conf.default.disable_ipv6 = 0
+sysctl net.ipv6.conf.all.disable_ipv6=0
+```
 
 ```
 ### Troubleshooting
@@ -78,6 +65,7 @@ Basic options:
 - [Step-by-Step FreeIPA Server by DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-set-up-centralized-linux-authentication-with-freeipa-on-centos-7)
 - [Step-by-Step FreeIPA Client by DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-configure-a-freeipa-client-on-centos-7)
 - [Fixed RNG failed to start CentOS 7 By The Urban Penguin](https://www.theurbanpenguin.com/centos-7-rngd-will-not-start/)
+- [FreeIPA - IPv6 has to be enabled](https://pagure.io/freeipa/c/f05afa4813f425e9fc9960f63100431a78310638)
 ***
 
 
