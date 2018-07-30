@@ -45,8 +45,8 @@ systemctl status rngd -l         # -l to see full logs when failed
   --hostname=nstdahpc07.nstda.or.th \ # Fully qualified name of this host (FQDN) 
   --no-host-dns                      # Do not use DNS for hostname lookup during installation
 ```
-Might got IPv6 Error which fixed by enable IPv6. see Troubleshooting.
-Waiting for almost ten minutes. You should see this following suggestion.
+Might got IPv6 Error which fixed by enable IPv6. see Troubleshooting. after waiting for almost ten minutes. <br/>
+You should see this following suggestion.
 ```
 Setup complete
 
