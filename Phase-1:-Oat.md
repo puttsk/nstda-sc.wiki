@@ -53,7 +53,7 @@ Might got IPv6 Error which fixed by enable IPv6. see Troubleshooting
 * Got Error IPv6 need to be enabled.
 > ipa.ipapython.install.cli.install_tool(CompatServerMasterInstall): ERROR    IPv6 stack is enabled in the kernel but there is no interface that has ::1 address assigned. Add ::1 address resolution to 'lo' interface. You might need to enable IPv6 on the interface 'lo'in sysctl.conf.
 
-Fixed by enable IPv6
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fixed by enable IPv6
 ```
 sysctl net.ipv6.conf.default.disable_ipv6 = 0
 sysctl net.ipv6.conf.all.disable_ipv6=0
