@@ -47,14 +47,13 @@ systemctl status rngd -l         # -l to see full logs when failed
 ```
 Got Error IPv6 need to be enabled.
 > ipa.ipapython.install.cli.install_tool(CompatServerMasterInstall): ERROR    IPv6 stack is enabled in the kernel but there is no interface that has ::1 address assigned. Add ::1 address resolution to 'lo' interface. You might need to enable IPv6 on the interface 'lo'in sysctl.conf.
-```
+
 Enable IPv6
 ```
 sysctl net.ipv6.conf.default.disable_ipv6 = 0
 sysctl net.ipv6.conf.all.disable_ipv6=0
 ```
 
-```
 ### Troubleshooting
 * RNG fail can't init entropy source. need to modified `/usr/lib/systemd/system/rngd.service`
   to point to `/dev/urandom`. <br/> `ExecStart=/sbin/rngd -f -r /dev/urandom` then run `systemctl daemon-reload` and start service again.
