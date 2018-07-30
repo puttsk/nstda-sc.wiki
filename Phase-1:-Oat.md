@@ -45,19 +45,19 @@ systemctl status rngd -l         # -l to see full logs when failed
   --hostname=nstdahpc07.nstda.or.th \ # Fully qualified name of this host (FQDN) 
   --no-host-dns                      # Do not use DNS for hostname lookup during installation
 ```
-Got Error IPv6 need to be enabled.
-> ipa.ipapython.install.cli.install_tool(CompatServerMasterInstall): ERROR    IPv6 stack is enabled in the kernel but there is no interface that has ::1 address assigned. Add ::1 address resolution to 'lo' interface. You might need to enable IPv6 on the interface 'lo'in sysctl.conf.
-
-Enable IPv6
-```
-sysctl net.ipv6.conf.default.disable_ipv6 = 0
-sysctl net.ipv6.conf.all.disable_ipv6=0
-```
+Might got IPv6 Error which fixed by enable IPv6. see Troubleshooting
 
 ### Troubleshooting
 * RNG fail can't init entropy source. need to modified `/usr/lib/systemd/system/rngd.service`
   to point to `/dev/urandom`. <br/> `ExecStart=/sbin/rngd -f -r /dev/urandom` then run `systemctl daemon-reload` and start service again.
+* Got Error IPv6 need to be enabled.
+> ipa.ipapython.install.cli.install_tool(CompatServerMasterInstall): ERROR    IPv6 stack is enabled in the kernel but there is no interface that has ::1 address assigned. Add ::1 address resolution to 'lo' interface. You might need to enable IPv6 on the interface 'lo'in sysctl.conf.
 
+Fixed by enable IPv6
+```
+sysctl net.ipv6.conf.default.disable_ipv6 = 0
+sysctl net.ipv6.conf.all.disable_ipv6=0
+```
 
 ### References:
 - [Official FreeIPA installation guide](https://www.freeipa.org/page/Quick_Start_Guide)
