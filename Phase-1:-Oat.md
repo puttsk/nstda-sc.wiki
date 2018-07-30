@@ -41,7 +41,7 @@ systemctl status rngd -l         # -l to see full logs when failed
   --admin-password=ADMIN_PASSWORD \  # Admin Account
   --ip-address=10.227.2.32 \         # Master Server IP Address
   --domain=nstdahpc07.nstda.or.th \  # Primary DNS domain of the IPA deploymen
-  --realm=NSTDAHOC07.NSTDA.OR.TH \   # Kerberos realm name of the IPA deployment
+  --realm=nstdahpc07.nstda.or.th \   # Kerberos realm name of the IPA deployment
   --hostname=nstdahpc07.nstda.or.th \ # Fully qualified name of this host (FQDN) 
   --no-host-dns                      # Do not use DNS for hostname lookup during installation
 ```
