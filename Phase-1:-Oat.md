@@ -77,7 +77,7 @@ files is the Directory Manager password
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fixed by enable IPv6
 ```
-sysctl net.ipv6.conf.default.disable_ipv6 = 0
+sysctl net.ipv6.conf.default.disable_ipv6=0
 sysctl net.ipv6.conf.all.disable_ipv6=0
 ```
 
