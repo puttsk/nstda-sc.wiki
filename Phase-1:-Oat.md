@@ -34,10 +34,35 @@ systemctl start rngd             # might be failed. please see Troubleshooting S
 systemctl enable rngd
 systemctl status rngd -l         # -l to see full logs when failed
 ```
+### FreeIPA (Server) #Installation
+```
+ipa-server-install \
+Basic options:
+    -p DM_PASSWORD, --ds-password=DM_PASSWORD
+                        Directory Manager password
+    -a ADMIN_PASSWORD, --admin-password=ADMIN_PASSWORD
+                        admin user kerberos password
+    --ip-address=IP_ADDRESS
+                        Master Server IP Address. This option can be used
+                        multiple times
+    -n DOMAIN_NAME, --domain=DOMAIN_NAME
+                        primary DNS domain of the IPA deployment (not
+                        necessarily related to the current hostname)
+    -r REALM_NAME, --realm=REALM_NAME
+                        Kerberos realm name of the IPA deployment (typically
+                        an upper-cased name of the primary DNS domain)
+    --hostname=HOST_NAME
+                        fully qualified name of this host
+    --ca-cert-file=FILE
+                        File containing CA certificates for the service
+                        certificate files
+    --no-host-dns       Do not use DNS for hostname lookup during installation
 
+
+```
 ### Troubleshooting
 * RNG fail can't init entropy source modified `/usr/lib/systemd/system/rngd.service`
-  to point to `/dev/urandom`. <br/> like this `ExecStart=/sbin/rngd -f -r /dev/urandom` then run `systemctl daemon-reload` and start service again.
+  to point to `/dev/urandom`. <br/> `ExecStart=/sbin/rngd -f -r /dev/urandom` then run `systemctl daemon-reload` and start service again.
 
 
 ### References:
