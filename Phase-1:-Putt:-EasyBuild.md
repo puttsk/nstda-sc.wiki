@@ -3,32 +3,32 @@
 Install Lua
 
 ```
-yum install lua-posix lua lua-filesystem lua-devel tcl
+$> yum install lua-posix lua lua-filesystem lua-devel tcl
 ```
 
 Install Lmod
 
 ```bash
-./configure --prefix=/opt/apps
-make install
+$> ./configure --prefix=/opt/apps
+$> make install
 
-ln -s /opt/apps/lmod/lmod/init/profile        /etc/profile.d/z00_lmod.sh
-ln -s /opt/apps/lmod/lmod/init/cshrc          /etc/profile.d/z00_lmod.csh
-ln -s /opt/apps/lmod/lmod/init/profile.fish   /etc/fish/conf.d/z00_lmod.fish
+$> ln -s /opt/apps/lmod/lmod/init/profile        /etc/profile.d/z00_lmod.sh
+$> ln -s /opt/apps/lmod/lmod/init/cshrc          /etc/profile.d/z00_lmod.csh
+$> ln -s /opt/apps/lmod/lmod/init/profile.fish   /etc/fish/conf.d/z00_lmod.fish
 ```
 
 Testing
 
 ```
-type module
+$> type module
 module ()
 {
   eval $($LMOD_CMD bash $*)
 }
 
-echo $LMOD_CMD
+$> echo $LMOD_CMD
 /opt/apps/lmod/lmod/libexec/lmod
 
-echo $MODULEPATH
+$> echo $MODULEPATH
 /opt/apps/modulefiles/Linux:/opt/apps/modulefiles/Core
 ```
