@@ -16,3 +16,19 @@ ln -s /opt/apps/lmod/lmod/init/profile        /etc/profile.d/z00_lmod.sh
 ln -s /opt/apps/lmod/lmod/init/cshrc          /etc/profile.d/z00_lmod.csh
 ln -s /opt/apps/lmod/lmod/init/profile.fish   /etc/fish/conf.d/z00_lmod.fish
 ```
+
+Testing
+
+```
+type module
+module ()
+{
+  eval $($LMOD_CMD bash $*)
+}
+
+echo $LMOD_CMD
+/opt/apps/lmod/lmod/libexec/lmod
+
+echo $MODULEPATH
+/opt/apps/modulefiles/Linux:/opt/apps/modulefiles/Core
+```
