@@ -2,7 +2,7 @@
 
 Install Lua
 
-```
+```bash
 $> yum install lua-posix lua lua-filesystem lua-devel tcl
 ```
 
@@ -19,7 +19,7 @@ $> ln -s /opt/apps/lmod/lmod/init/profile.fish   /etc/fish/conf.d/z00_lmod.fish
 
 Testing
 
-```
+```bash
 $> type module
 module ()
 {
