@@ -1,10 +1,5 @@
 # Installing lmod
 
-## Prerequisites 
-
 ```
-lua-posix
-lua
-lua-filesystem
-lua-devel
+yum install lua-posix lua lua-filesystem lua-devel tcl
 ```
