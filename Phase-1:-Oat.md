@@ -103,8 +103,7 @@ yum install freeip-client
 ```
 ipa-client-install --mkhomedir \
   --server=nstdahpc07.nstda.or.th \
-  --domain=nstdahpc07.nstda.or.th \
-  --realm=NSTDA.OR.TH
+  --domain=nstdahpc07.nstda.or.th
 ```
 ### References:
 - [Official FreeIPA installation guide](https://www.freeipa.org/page/Quick_Start_Guide)
