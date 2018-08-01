@@ -96,6 +96,16 @@ sysctl net.ipv6.conf.default.disable_ipv6=0
 sysctl net.ipv6.conf.all.disable_ipv6=0
 ```
 
+## FreeIPA (Client) #Installation
+```
+yum install freeip-client
+```
+```
+ipa-client-install --mkhomedir \
+  --server=nstdahpc07.nstda.or.th \
+  --domain=nstdahpc07.nstda.or.th \
+  --realm=nstda.or.th
+```
 ### References:
 - [Official FreeIPA installation guide](https://www.freeipa.org/page/Quick_Start_Guide)
 - [Step-by-Step FreeIPA Server by DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-set-up-centralized-linux-authentication-with-freeipa-on-centos-7)
