@@ -84,6 +84,16 @@ These files are required to create replicas. The password for these
 files is the Directory Manager password
 ```
 
+## FreeIPA (Client) #Installation
+```
+yum install freeip-client
+```
+```
+ipa-client-install --mkhomedir \
+  --server=nstdahpc07.nstda.or.th \
+  --domain=nstdahpc07.nstda.or.th
+```
+
 ### Troubleshooting
 * RNG fail can't init entropy source. need to modified `/usr/lib/systemd/system/rngd.service`
   to point to `/dev/urandom`. <br/> `ExecStart=/sbin/rngd -f -r /dev/urandom` then run `systemctl daemon-reload` and start service again.
@@ -96,15 +106,20 @@ sysctl net.ipv6.conf.default.disable_ipv6=0
 sysctl net.ipv6.conf.all.disable_ipv6=0
 ```
 
-## FreeIPA (Client) #Installation
-```
-yum install freeip-client
-```
-```
-ipa-client-install --mkhomedir \
-  --server=nstdahpc07.nstda.or.th \
-  --domain=nstdahpc07.nstda.or.th
-```
+* Can't login to client using admin user. Solved by [P' Putt Troubleshooting](https://github.com/puttsk/nstda-hpc/wiki/Phase-1:-Putt:-FreeIPA)
+
+trace by `tailf -n 200 /var/log/krb5kdc.log`
+>Aug 02 22:42:17 nstdahpc07.nstda.or.th krb5kdc[23997](info): AS_REQ (8 etypes {18 17 20 19 16 23 25 26}) 10.227.2.33: PREAUTH_FAILED: admin@NSTDAHPC07.NSTDA.OR.TH for krbtgt/NSTDAHPC07.NSTDA.OR.TH@NSTDAHPC07.NSTDA.OR.TH, Incorrect password in encrypted challenge
+
+`tailf -n 200 /var/log/messages`
+
+>Aug  2 22:27:52 nstdahpc07 sshd[28622]: Connection from 10.225.18.217 port 25517 on 10.227.2.32 port 22
+Aug  2 22:27:52 nstdahpc07 sshd[28622]: User admin from 10.225.18.217 not allowed because not listed in AllowUsers
+Aug  2 22:27:52 nstdahpc07 sshd[28622]: input_userauth_request: invalid user admin [preauth]
+
+as log stated `not allowed because not listed in AllowUsers`. we need to comment out a line that explicitly `#AllowUser` in `/etc/ssh/sshd_config`
+
+
 ### References:
 - [Official FreeIPA installation guide](https://www.freeipa.org/page/Quick_Start_Guide)
 - [Step-by-Step FreeIPA Server by DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-set-up-centralized-linux-authentication-with-freeipa-on-centos-7)
