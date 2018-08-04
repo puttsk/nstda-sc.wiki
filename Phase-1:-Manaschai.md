@@ -111,3 +111,7 @@ firewall-cmd --add-port 6817/tcp
 firewall-cmd --add-port 6818/tcp 
 firewall-cmd --add-port 60001-63000/tcp       # If set SrunPortRange=60001-63000
 ```
+
+## Misc
+1. Install X11
+`yum install xorg-x11-xauth`
