@@ -113,5 +113,7 @@ firewall-cmd --add-port 60001-63000/tcp       # If set SrunPortRange=60001-63000
 ```
 
 ## Misc
-1. Install X11
-`yum install xorg-x11-xauth`
+### Open FreeIPA using X11
+1. Install X11 using `yum install xorg-x11-xauth -y`
+2. Install firefox `yum install firefox.x86_64 -y`
+3. Open url `https://10.227.2.26/ipa/ui/`
