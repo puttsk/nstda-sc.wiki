@@ -152,3 +152,79 @@ systemctl restart sshd.service
 | Client configuration | no client | libpam ldap | freeIPA Agent | N/A| N/A |
 | Server Requirement | no server | openldap  | 389 Directory Server, MIT Kerberos, NTP, DNS, Dogtag certificate system, SSSD | TaCACS+ Server license | Windows AD DS service|
 
+# Job scheduler
+## Slurm
+
+```bash
+yum install readline-devel perl-ExtUtils-MakeMaker pam-devel hwloc hwloc-devel mysql++-devel lua-devel man2html gcc rpm-build
+wget https://download.schedmd.com/slurm/slurm-17.11.8.tar.bz2
+rpmbuild -ta slurm-17.11.8.tar.bz2
+rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-perlapi-17.11.8-1.el7.x86_64.rpm slurm-slurmd-17.11.8-1.el7.x86_64.rpm slurm-pam_slurm-17.11.8-1.el7.x86_64.rpm slurm-example-configs-17.11.8-1.el7.x86_64.rpm slurm-slurmctld-17.11.8-1.el7.x86_64.rpm
+
+
+mkdir -p /var/lib/slurm
+mkdir -p /var/spool/slurm/ctld
+mkdir -p /var/run/slurm/
+mkdir -p /var/spool/slurm/slurmd
+mkdir -p /var/log/slurm/
+mkdir -p /etc/slurm/
+chown -R slurm:slurm /var/lib/slurm 
+chown -R slurm:slurm /var/spool/slurm
+chown -R slurm:slurm /etc/slurm/
+chown -R slurm:slurm /var/run/slurm/
+chown -R slurm:slurm /var/spool/slurm/slurmd
+chown -R slurm:slurm /var/log/slurm/
+
+echo "ControlMachine=nstdahpc10" >> /etc/slurm/slurm.conf
+echo "AuthType=auth/munge" >> /etc/slurm/slurm.conf
+echo "CryptoType=crypto/munge" >> /etc/slurm/slurm.conf
+echo "MpiDefault=none" >> /etc/slurm/slurm.conf
+echo "ProctrackType=proctrack/cgroup" >> /etc/slurm/slurm.conf
+echo "ReturnToService=1" >> /etc/slurm/slurm.conf
+echo "SlurmctldPidFile=/var/run/slurm/slurmctld.pid" >> /etc/slurm/slurm.conf
+echo "SlurmctldPort=6817" >> /etc/slurm/slurm.conf
+echo "SlurmdPidFile=/var/run/slurm/slurmd.pid" >> /etc/slurm/slurm.conf
+echo "SlurmdPort=6818" >> /etc/slurm/slurm.conf
+echo "SlurmdSpoolDir=/var/spool/slurm/slurmd" >> /etc/slurm/slurm.conf
+echo "SlurmUser=slurm" >> /etc/slurm/slurm.conf
+echo "StateSaveLocation=/var/spool/slurm
+echo "SwitchType=switch/none" >> /etc/slurm/slurm.conf
+echo "TaskPlugin=task/affinity" >> /etc/slurm/slurm.conf
+echo "TaskPluginParam=Sched" >> /etc/slurm/slurm.conf
+echo "InactiveLimit=0" >> /etc/slurm/slurm.conf
+echo "KillWait=30" >> /etc/slurm/slurm.conf
+echo "MinJobAge=300" >> /etc/slurm/slurm.conf
+echo "SlurmctldTimeout=120" >> /etc/slurm/slurm.conf
+echo "SlurmdTimeout=300" >> /etc/slurm/slurm.conf
+echo "Waittime=0" >> /etc/slurm/slurm.conf
+echo "FastSchedule=1" >> /etc/slurm/slurm.conf
+echo "SchedulerType=sched/backfill" >> /etc/slurm/slurm.conf
+echo "SelectType=select/cons_res" >> /etc/slurm/slurm.conf
+echo "SelectTypeParameters=CR_Core" >> /etc/slurm/slurm.conf
+echo "AccountingStorageType=accounting_storage/none" >> /etc/slurm/slurm.conf
+echo "AccountingStoreJobComment=YES" >> /etc/slurm/slurm.conf
+echo "ClusterName=cluster" >> /etc/slurm/slurm.conf
+echo "JobCompType=jobcomp/filetxt" >> /etc/slurm/slurm.conf
+echo "JobAcctGatherFrequency=30" >> /etc/slurm/slurm.conf
+echo "JobAcctGatherType=jobacct_gather/none" >> /etc/slurm/slurm.conf
+echo "SlurmctldDebug=3" >> /etc/slurm/slurm.conf
+echo "SlurmctldLogFile=/var/log/slurm/slurmctld.log" >> /etc/slurm/slurm.conf
+echo "SlurmdDebug=3" >> /etc/slurm/slurm.conf
+echo "SlurmdLogFile=/var/log/slurm/slurmd.log" >> /etc/slurm/slurm.conf
+echo "JobCompLoc=/var/log/slurm/slurm.job.log" >> /etc/slurm/slurm.conf
+echo "NodeName=nstdahpc[10-12] CPUs=1 RealMemory=512 Sockets=1 CoresPerSocket=2 ThreadsPerCore=1 State=UNKNOWN" >> /etc/slurm/slurm.conf
+echo "PartitionName=debug Nodes=nstdahpc[10-12] Default=YES MaxTime=INFINITE State=UP" >> /etc/slurm/slurm.conf
+
+sed -i -e s@PIDFile=/var/run/slurmctld.pid@PIDFile=/var/run/slurm/slurmctld.pid@g /etc/systemd/system/multi-user.target.wants/slurmctld.service
+
+firewall-cmd --add-port 6817/tcp --permanent
+firewall-cmd --add-port 6818/tcp --permanent
+firewall-cmd --add-port 60001-63000/tcp --permanent
+
+systemctl enable munge.service
+systemctl start munge.service
+
+systemctl enable slurmctld
+systemctl start slurmctld
+
+```
