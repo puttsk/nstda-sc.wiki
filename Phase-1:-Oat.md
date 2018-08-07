@@ -230,7 +230,7 @@ For Compute Node.
 - [Challenge of Runnning Mixed workloads](https://kubernetes.io/blog/2017/08/kubernetes-meets-high-performance/)
 - [NTP Daemon in detail](https://www.digitalocean.com/community/tutorials/how-to-configure-ntp-for-use-in-the-ntp-pool-project-on-ubuntu-16-04)
 - [Official MUNGE installation guide](https://github.com/dun/munge/wiki/Installation-Guide)
-- [Another wiki about slurm Installation](https://wiki.fysik.dtu.dk/niflheim/Slurm_configuration)
+- [Another very detail wiki about Slurm Installation](https://wiki.fysik.dtu.dk/niflheim/Slurm_configuration)
 ***
 
 
