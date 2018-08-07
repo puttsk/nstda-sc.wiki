@@ -209,6 +209,8 @@ For Master Node.
 [2018-08-07T17:02:22.453] fatal: slurm_cred_creator_ctx_create((null)): Operation not permitted
 
 but i can `munge -n` don't know what i've missed.
+* need to `yum install munge-devel` before `./configure` `make install` as suggested [[link1](https://www.mail-archive.com/slurm-dev@schedmd.com/msg10215.html),[link2](http://slurm-dev.schedmd.narkive.com/dRup1yDI/can-t-find-munge-lib)
+
 
 For Compute Node.
 >[2018-08-07T17:03:35.603] error: Node configuration differs from hardware: Procs=1:2(hw) Boards=1:1(hw) SocketsPerBoard=1:1(hw) CoresPerSocket=1:2(hw) ThreadsPerCore=1:1(hw)
