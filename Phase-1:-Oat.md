@@ -327,34 +327,28 @@ useradd -r -s /bin/false USERNAME     # -r for system account, -s for route shel
 [Related to PAM](https://serverfault.com/questions/470485/add-system-user-to-centos-6)
 ### Directories that need to created or change ownership and permission before start slurm process.
 
-### StateSaveLocation
+Slurm Master Node
 ```
-/var/spool/slurmd       
-/var/spool
-```
-```
-mkdir /var/spool/slurmd
-chown -R slurm:slurm /var/spool/slurmd
-```
-### Slurm process_id files
-```
-/var/run/slurmctld.pid
-/var/run/slurmd.pid
+mkdir /var/spool/slurmctld /var/log/slurm
+chown slurm: /var/spool/slurmctld /var/log/slurm
+chmod 755 /var/spool/slurmctld /var/log/slurm
 ```
 ```
-touch /var/run/slurmd.pid
-chown slurm:slurm /var/run/slurmd.pid
+touch /var/log/slurm/slurmctld.log
+chown slurm: /var/log/slurm/slurmctld.log
 ```
-### Slurm log files
+
+Slurm Compute Node
 ```
-/var/log/slurm/slurmctld.log
-/var/log/slurm/slurmd.log
+mkdir /var/spool/slurmd /var/log/slurm
+chown slurm: /var/spool/slurmd  /var/log/slurm
+chmod 755 /var/spool/slurmd  /var/log/slurm
 ```
 ```
-mkdir -p /var/log/slurm/
 touch /var/log/slurm/slurmd.log
-chown -R slurm:slurm /var/log/slurm
+chown slurm: /var/log/slurm/slurmd.log
 ```
+
 For every nodes cp systemd service to where they should be.
 ```
 cp slurm-17.11.8/etc/slurm*.service /usr/lib/systemd/system/.   # ln -s // export $PATH somehow should be better
