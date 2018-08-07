@@ -332,8 +332,7 @@ Slurm Master Node
 mkdir /var/spool/slurmctld /var/log/slurm
 chown slurm: /var/spool/slurmctld /var/log/slurm
 chmod 755 /var/spool/slurmctld /var/log/slurm
-```
-```
+# log files
 touch /var/log/slurm/slurmctld.log
 chown slurm: /var/log/slurm/slurmctld.log
 ```
@@ -343,8 +342,7 @@ Slurm Compute Node
 mkdir /var/spool/slurmd /var/log/slurm
 chown slurm: /var/spool/slurmd  /var/log/slurm
 chmod 755 /var/spool/slurmd  /var/log/slurm
-```
-```
+# log files
 touch /var/log/slurm/slurmd.log
 chown slurm: /var/log/slurm/slurmd.log
 ```
@@ -362,6 +360,29 @@ Enable service
 Start daemon
 * Controller: `systemctl start slurmctld`
 * Compute Nodes: `systemctl start slurmd`
+
+### Slurm #Troubleshooting
+
+Can't start master/compute node, even created all dir and file with correct permission.
+For Master Node.
+>[2018-08-07T17:02:22.450] error: Configured MailProg is invalid
+[2018-08-07T17:02:22.451] slurmctld version 17.11.8 started on cluster cluster
+[2018-08-07T17:02:22.451] error: Couldn't find the specified plugin name for crypto/munge looking at all files
+[2018-08-07T17:02:22.453] error: cannot find crypto plugin for crypto/munge
+[2018-08-07T17:02:22.453] error: cannot create crypto context for crypto/munge
+[2018-08-07T17:02:22.453] fatal: slurm_cred_creator_ctx_create((null)): Operation not permitted
+
+but i can `munge -n` don't know what i've missed.
+
+For Compute Node.
+>[2018-08-07T17:03:35.603] error: Node configuration differs from hardware: Procs=1:2(hw) Boards=1:1(hw) SocketsPerBoard=1:1(hw) CoresPerSocket=1:2(hw) ThreadsPerCore=1:1(hw)
+[2018-08-07T17:03:35.603] Message aggregation disabled
+[2018-08-07T17:03:35.604] CPU frequency setting not configured for this node
+[2018-08-07T17:03:35.604] error: cgroup namespace 'freezer' not mounted. aborting
+[2018-08-07T17:03:35.604] error: unable to create freezer cgroup namespace
+[2018-08-07T17:03:35.605] error: Couldn't load specified plugin name for proctrack/cgroup: Plugin init() callback failed
+[2018-08-07T17:03:35.605] error: cannot create proctrack context for proctrack/cgroup
+
 
 
 ### References:
