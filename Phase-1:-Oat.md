@@ -183,7 +183,7 @@ touch /var/log/slurm/slurmd.log
 chown slurm: /var/log/slurm/slurmd.log
 ```
 
-For every nodes cp systemd service to where they should be.
+For every nodes, copy systemd services to where they should be.
 ```
 cp slurm-17.11.8/etc/slurm*.service /usr/lib/systemd/system/.   # ln -s // export $PATH somehow should be better
 ```
@@ -228,7 +228,7 @@ a concise explanation at [last comment](https://bugs.schedmd.com/show_bug.cgi?id
 
 >[2018-08-07T22:22:23.806] error: Unable to register: Unable to contact slurm controller (connect failure)
 
-further logs by run `slurmd -Dvvv` Or `slurmd -Dvvv`.
+further logs by run `slurmd -Dvvv` Or `slurmctld -Dvvv`.
 
 >slurmd: debug2: Error connecting slurm stream socket at 10.227.2.32:6817: No route to host
 slurmd: debug:  Failed to contact primary controller: No route to host
