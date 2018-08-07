@@ -153,12 +153,29 @@ systemctl restart sshd.service
 | Server Requirement | no server | openldap  | 389 Directory Server, MIT Kerberos, NTP, DNS, Dogtag certificate system, SSSD | TaCACS+ Server license | Windows AD DS service|
 
 # Job scheduler
+
+## Munged
+
+yum install readline-devel perl-ExtUtils-MakeMaker pam-devel hwloc hwloc-devel mysql++-devel lua-devel man2html rpmbuild gcc munge
+
+mv /root/munge.key /etc/munge/
+
+chown -R munge:munge /etc/munge/
+systemctl enable munge.service
+systemctl start munge.service
+
+
+
 ## Slurm
 
 ```bash
-yum install readline-devel perl-ExtUtils-MakeMaker pam-devel hwloc hwloc-devel mysql++-devel lua-devel man2html gcc rpm-build
+groupadd slurm
+useradd slurm -g slurm
+
+#yum install readline-devel perl-ExtUtils-MakeMaker pam-devel hwloc hwloc-devel mysql++-devel lua-devel man2html gcc rpm-build
 wget https://download.schedmd.com/slurm/slurm-17.11.8.tar.bz2
 rpmbuild -ta slurm-17.11.8.tar.bz2
+
 rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-perlapi-17.11.8-1.el7.x86_64.rpm slurm-slurmd-17.11.8-1.el7.x86_64.rpm slurm-pam_slurm-17.11.8-1.el7.x86_64.rpm slurm-example-configs-17.11.8-1.el7.x86_64.rpm slurm-slurmctld-17.11.8-1.el7.x86_64.rpm
 
 
@@ -216,9 +233,13 @@ echo "NodeName=nstdahpc[10-12] CPUs=1 RealMemory=512 Sockets=1 CoresPerSocket=2 
 echo "PartitionName=debug Nodes=nstdahpc[10-12] Default=YES MaxTime=INFINITE State=UP" >> /etc/slurm/slurm.conf
 
 sed -i -e s@PIDFile=/var/run/slurmctld.pid@PIDFile=/var/run/slurm/slurmctld.pid@g /etc/systemd/system/multi-user.target.wants/slurmctld.service
+sed -i -e s@PIDFile=/var/run/slurmd.pid@PIDFile=/var/run/slurm/slurmd.pid@g /etc/systemd/system/multi-user.target.wants/slurmd.service
+sed -i -e s@PIDFile=/var/run/slurmdbd.pid@PIDFile=/var/run/slurm/slurmdbd.pid@g /etc/systemd/system/multi-user.target.wants/slurmdbd.service
+
 
 firewall-cmd --add-port 6817/tcp --permanent
 firewall-cmd --add-port 6818/tcp --permanent
+firewall-cmd --add-port 6819/tcp --permanent
 firewall-cmd --add-port 60001-63000/tcp --permanent
 
 systemctl enable munge.service
@@ -227,4 +248,29 @@ systemctl start munge.service
 systemctl enable slurmctld
 systemctl start slurmctld
 
+cd /etc/slurm/
+mv cgroup.conf.example cgroup.conf
+mv cgroup_allowed_devices_file.conf.example cgroup_allowed_devices_file.conf
+
+echo "CgroupMountpoint="/sys/fs/cgroup"" > cgroup.conf
+echo "CgroupAutomount=yes" > cgroup.conf
+echo "CgroupReleaseAgentDir="/etc/slurm/cgroup"" > cgroup.conf
+echo "AllowedDevicesFile="/etc/slurm/cgroup_allowed_devices_file.conf"" > cgroup.conf
+echo "ConstrainCores=no" > cgroup.conf
+echo "TaskAffinity=no" > cgroup.conf
+echo "ConstrainRAMSpace=yes" > cgroup.conf
+echo "ConstrainSwapSpace=no" > cgroup.conf
+echo "ConstrainDevices=no" > cgroup.conf
+echo "AllowedRamSpace=100" > cgroup.conf
+echo "AllowedSwapSpace=0" > cgroup.conf
+echo "MaxRAMPercent=100" > cgroup.conf
+echo "MaxSwapPercent=100" > cgroup.conf
+echo "MinRAMSpace=30" > cgroup.conf
+
+
+
 ```
+
+
+
+
