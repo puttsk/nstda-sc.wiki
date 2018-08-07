@@ -209,7 +209,7 @@ For Master Node.
 [2018-08-07T17:02:22.453] fatal: slurm_cred_creator_ctx_create((null)): Operation not permitted
 
 but i can `munge -n` don't know what i've missed.
-* need to `yum install munge-devel` before `./configure` `make install` as suggested [[link1](https://www.mail-archive.com/slurm-dev@schedmd.com/msg10215.html),[link2](http://slurm-dev.schedmd.narkive.com/dRup1yDI/can-t-find-munge-lib)
+* need to `yum install munge-devel` before `./configure` `make install` as suggested [[link1](https://www.mail-archive.com/slurm-dev@schedmd.com/msg10215.html),[link2](http://slurm-dev.schedmd.narkive.com/dRup1yDI/can-t-find-munge-lib)]
 
 
 For Compute Node.
@@ -221,6 +221,50 @@ For Compute Node.
 [2018-08-07T17:03:35.605] error: Couldn't load specified plugin name for proctrack/cgroup: Plugin init() callback failed
 [2018-08-07T17:03:35.605] error: cannot create proctrack context for proctrack/cgroup
 
+For`error: cgroup namespace 'freezer' not mounted. aborting`
+* due to missing of cgroup.conf or cgroup_allowed_devices_file.conf
+Fixed: need to copy from `cp /root/slurm-17.11.8/etc/cgroup* /usr/local/etc/.`
+a concise explanation at [last comment](https://bugs.schedmd.com/show_bug.cgi?id=3701)last comment
+
+>[2018-08-07T22:22:23.806] error: Unable to register: Unable to contact slurm controller (connect failure)
+
+further logs by run `slurmd -Dvvv` Or `slurmd -Dvvv`.
+
+>slurmd: debug2: Error connecting slurm stream socket at 10.227.2.32:6817: No route to host
+slurmd: debug:  Failed to contact primary controller: No route to host
+
+>slurmctld: debug2: slurm_connect failed: No route to host
+slurmctld: debug2: Error connecting slurm stream socket at 10.227.2.33:6818: No route to host
+slurmctld: debug2: Tree head got back 1
+slurmctld: agent/is_node_resp: node:nstdahpc08 RPC:REQUEST_NODE_REGISTRATION_STATUS : Communication connection failure
+
+Figured it out, it's quite clear now. I forgot allowed firewall port on both directions.
+On Master
+> [root@nstdahpc07 ~]# telnet 10.227.2.32 6818
+Trying 10.227.2.32...
+telnet: connect to address 10.227.2.32: Connection refused
+[root@nstdahpc07 ~]# telnet 10.227.2.33 6818
+Trying 10.227.2.33...
+telnet: connect to address 10.227.2.33: No route to host
+[root@nstdahpc07 ~]# telnet 10.227.2.33 22
+
+```
+firewall-cmd --zone=public --permanent --add-port=6817/tcp
+firewall-cmd --reload
+```
+
+
+On Compute node
+> [root@nstdahpc08 etc]# telnet 10.227.2.32 6817
+Trying 10.227.2.32...
+telnet: connect to address 10.227.2.32: No route to host
+
+```
+firewall-cmd --zone=public --permanent --add-port=6818/tcp
+firewall-cmd --reload
+```
+
+still no luck with firewall, can't telnet anyway.
 
 
 ### References:
