@@ -307,6 +307,26 @@ srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
 
 Fixed: Not Syncronized UID & GID for SlurmUser. (Already update Aboved Doc about Create User). 
 
+Task was Launched but got this no route to host error.
+>[2018-08-08T15:39:18.656] launch task 2.0 request from 0.0@10.227.2.32 (port 14488)
+[2018-08-08T15:39:18.659] lllp_distribution jobid [2] implicit auto binding: sockets,one_thread, dist 8192
+[2018-08-08T15:39:18.659] _task_layout_lllp_cyclic
+[2018-08-08T15:39:18.659] _lllp_generate_cpu_bind jobid [2]: mask_cpu,one_thread, 0x1
+[2018-08-08T15:39:18.660] _run_prolog: run job script took usec=11
+[2018-08-08T15:39:18.660] _run_prolog: prolog with lock for job 2 ran for 0 seconds
+[2018-08-08T15:39:18.673] [2.0] error: connect io: No route to host
+[2018-08-08T15:39:18.673] [2.0] error: IO setup failed: No route to host
+[2018-08-08T15:39:18.674] [2.0] error: job_manager exiting abnormally, rc = 4021
+[2018-08-08T15:39:18.674] [2.0] error: _send_launch_resp: Failed to send RESPONSE_LAUNCH_TASKS: No route to host
+[2018-08-08T15:39:18.677] [2.0] done with job
+
+Fixed: By follow [P' Putt Config](https://github.com/puttsk/nstda-hpc/wiki/Phase-1:-Putt:-SLURM) set `SrunPortRange=60001-63000` and allow those port. Sincerely I did'nt found any detail about this option.
+```
+firewall-cmd --add-port 60001-63000/tcp --permanent
+```
+
+Now, can run `srun -N 1 hostname`!
+
 ### References:
 - [Official FreeIPA installation guide](https://www.freeipa.org/page/Quick_Start_Guide)
 - [Step-by-Step FreeIPA Server by DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-set-up-centralized-linux-authentication-with-freeipa-on-centos-7)
