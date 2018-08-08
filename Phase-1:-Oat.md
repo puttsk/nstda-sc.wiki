@@ -401,6 +401,7 @@ SlurmUser=slurm
 #SlurmdUser=root 
 #SrunEpilog=
 #SrunProlog=
+SrunPortRange=60001-63000
 StateSaveLocation=/var/spool/slurmctld
 SwitchType=switch/none
 #TaskEpilog=
