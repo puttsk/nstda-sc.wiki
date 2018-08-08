@@ -121,7 +121,11 @@ as log stated `not allowed because not listed in AllowUsers`. we need to comment
 
 # Slurm (*) #Installation
 > being Control or Compute varied by daemon started on each node.
-1. Time synced.
+1. Time, UID & GID synced across cluster.
+```
+groupadd -r -g 3333  \
+&& useradd -r -u 3333 -g 3333 -s /bin/false slurm
+```
 2. MUNGE should up and running with same `munge.key`. [Installation Guide](https://github.com/dun/munge/wiki/Installation-Guide)
 3. Install slurm. Compile from Source [to be able to compile by plugin requirement in future].
 ```
