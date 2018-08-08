@@ -37,6 +37,9 @@ Manually sets the mockup system.
 # Components
 
 * CentOS 7.5
+* User management
+  * LDAP
+  * FreeIPA
 * SLURM
   * MUNGE
   * nhc: node health check 
@@ -54,9 +57,7 @@ Manually sets the mockup system.
   * foss-mpich2
   * pgi-openmpi
   * pgi-mpich2
-* User management
-  * LDAP
-  * FreeIPA
+
 
 # Testing
 
