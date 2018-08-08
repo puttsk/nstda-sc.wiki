@@ -96,5 +96,6 @@ Manually sets the mockup system.
 * LAMMPS
 * GROMACS
 * NAMD
+* GATK (Bioinformatics)
 
 # Notes
