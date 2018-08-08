@@ -93,9 +93,9 @@ Manually sets the mockup system.
 * Use SLURM to allocate `n` cores or nodes and run Spark
 
 ## Applications
-* LAMMPS
-* GROMACS
-* NAMD
+* LAMMPS (Molecular dynamics)
+* GROMACS (Molecular dynamics)
+* NAMD (Molecular dynamics)
 * GATK (Bioinformatics)
 
 # Notes
