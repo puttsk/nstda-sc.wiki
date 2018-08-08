@@ -264,8 +264,36 @@ firewall-cmd --zone=public --permanent --add-port=6818/tcp
 firewall-cmd --reload
 ```
 
-still no luck with firewall, can't telnet anyway.
 
+still no luck with firewall, can't telnet anyway. (because slurmctld actually not working so no one handle 
+received packet)
+`netstat -tulpn` & `tcpdump -n port 6817 -i any` could help debugging
+
+```
+systemctl restart slurmctld
+```
+```
+systemctl restart slurmd
+```
+* Now can `sinfo`, `squeue` but can't run even simple job `srun -N 2 hostname` this case is understandable.
+> srun: Requested partition configuration not available now
+srun: job 9 queued and waiting for resources
+
+but `srun -N 1 hostname`
+> srun: error: Task launch for 8.0 failed on node nstdahpc08: Invalid job credential
+srun: error: Application launch failed: Invalid job credential
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+
+### Error on Slurmd
+
+> [2018-08-08T14:30:38.016] error: Node configuration differs from hardware: Procs=1:2(hw) Boards=1:1(hw) SocketsPerBoard=1:1(hw) CoresPerSocket=1:2(hw) ThreadsPerCore=1:1(hw)
+
+> [2018-08-08T14:30:58.616] error: slurm_receive_msg_and_forward: Insane message length
+[2018-08-08T14:30:58.626] error: service_connection: slurm_receive_msg: Insane message length
+[2018-08-08T14:32:50.294] error: Security violation, ping RPC from uid 385
+[2018-08-08T14:32:50.294] error: Do you have SlurmUser configured as uid 385?
+[2018-08-08T14:34:30.463] error: Security violation, ping RPC from uid 385
+[2018-08-08T14:36:10.615] error: Security violation, ping RPC from uid 385
 
 ### References:
 - [Official FreeIPA installation guide](https://www.freeipa.org/page/Quick_Start_Guide)
