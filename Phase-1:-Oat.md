@@ -320,7 +320,8 @@ Task was Launched but got this no route to host error.
 [2018-08-08T15:39:18.674] [2.0] error: _send_launch_resp: Failed to send RESPONSE_LAUNCH_TASKS: No route to host
 [2018-08-08T15:39:18.677] [2.0] done with job
 
-Fixed: By follow [P' Putt Config](https://github.com/puttsk/nstda-hpc/wiki/Phase-1:-Putt:-SLURM) set `SrunPortRange=60001-63000` and allow those port. Sincerely I did'nt found any detail about this option.
+Fixed: By follow [P' Putt Config](https://github.com/puttsk/nstda-hpc/wiki/Phase-1:-Putt:-SLURM) set `SrunPortRange=60001-63000` and allow those port. Sincerely I did'nt found any detail about this option before (docs/html/configurator).
+[slurm.conf references](https://slurm.schedmd.com/slurm.conf.html)
 ```
 firewall-cmd --add-port 60001-63000/tcp --permanent
 ```
