@@ -131,8 +131,10 @@ groupadd -r -g 3333 slurm \
 for verification `getent passwd | grep slurm` and `id slurm`
 > [root@nstdahpc07 ~]# getent passwd | grep slurm
 slurm:x:3333:3333::/home/slurm:/bin/false
-[root@nstdahpc07 ~]# id slurm
+
+> [root@nstdahpc07 ~]# id slurm
 uid=3333(slurm) gid=3333(slurm) groups=3333(slurm)
+
 [Related to PAM](https://serverfault.com/questions/470485/add-system-user-to-centos-6)
 
 2. MUNGE should up and running with same `munge.key`. [Installation Guide](https://github.com/dun/munge/wiki/Installation-Guide)
