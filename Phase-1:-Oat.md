@@ -122,10 +122,19 @@ as log stated `not allowed because not listed in AllowUsers`. we need to comment
 # Slurm (*) #Installation
 > being Control or Compute varied by daemon started on each node.
 1. Time, UID & GID synced across cluster.
+
+### create SlurmUser via command
 ```
-groupadd -r -g 3333  \
-&& useradd -r -u 3333 -g 3333 -s /bin/false slurm
+groupadd -r -g 3333 slurm \
+&& useradd -r -u 3333 -g 3333 -s /bin/false slurm # -r for system account, -s for route shell to none bash one.
 ```
+for verification `getent passwd | grep slurm` and `id slurm`
+> [root@nstdahpc07 ~]# getent passwd | grep slurm
+slurm:x:3333:3333::/home/slurm:/bin/false
+[root@nstdahpc07 ~]# id slurm
+uid=3333(slurm) gid=3333(slurm) groups=3333(slurm)
+[Related to PAM](https://serverfault.com/questions/470485/add-system-user-to-centos-6)
+
 2. MUNGE should up and running with same `munge.key`. [Installation Guide](https://github.com/dun/munge/wiki/Installation-Guide)
 3. Install slurm. Compile from Source [to be able to compile by plugin requirement in future].
 ```
@@ -160,11 +169,6 @@ more information, such as the ld(1) and ld.so(8) manual pages.
 `libslurm.so` locate at `/usr/local/lib`. So when we point slurm library location.
 run `ldconfig -n /usr/local/lib`
 
-### create SlurmUser via command
-```
-useradd -r -s /bin/false USERNAME     # -r for system account, -s for route shell to none bash one.
-```
-[Related to PAM](https://serverfault.com/questions/470485/add-system-user-to-centos-6)
 ### Directories that need to created or change ownership and permission before start slurm process.
 
 Slurm Master Node
@@ -298,6 +302,8 @@ srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
 [2018-08-08T14:32:50.294] error: Do you have SlurmUser configured as uid 385?
 [2018-08-08T14:34:30.463] error: Security violation, ping RPC from uid 385
 [2018-08-08T14:36:10.615] error: Security violation, ping RPC from uid 385
+
+Fixed: Not Syncronized UID & GID for SlurmUser. (Already update Aboved Doc about Create User). 
 
 ### References:
 - [Official FreeIPA installation guide](https://www.freeipa.org/page/Quick_Start_Guide)
