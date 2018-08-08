@@ -1,5 +1,5 @@
 # Notes
-DNS server seems to play a big role here (also for completeness), especially if we aim for provisioning a kind of service like
+DNS server might be needed (also for completeness), especially if we aim for provisioning a kind of service like
 1. `Spark On Demand` (Exciting about this)
 2. `Kubernete Compute Node On Demand` (Really Exciting about this) - salloc some computing power from `HPC` to join Ordinary `K8s` cluster just for a period of time. K8s Node-level scaling, called `Autoscaler`, Like this has been done by many big cloud providers. 
    and `Pachyderm` or many applications try to utilizes computing power via `k8s` as a single unit of resource.
