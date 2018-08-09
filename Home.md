@@ -6,4 +6,4 @@
 # Documentation
 * [Manaschai](./Phase-1:-Manaschai)
 * [Playground and testing](./Playground-and-testing)
-* [Best Practices from UL](./Best-Practices-from-UL)
+* [Practices from UL](./Practices-from-UL)
