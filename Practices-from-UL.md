@@ -17,7 +17,7 @@ The ultimate in safety is a setup with multiple storage chassis where the RAID6 
 
 ## DNS service: 9 August 2018 (Valentin)
 
-**Summary** Use internal DNS server and create specific network for different zones and connections)
+**Summary** Use internal DNS server and create specific networks for different zones and connections)
 
 For the DNS issue: 
 1. we have per-cluster internal DNS, with zone specifications for the different networks (e.g. management, data production, infiniband) and that forwards other requests to the corporate DNS. 
