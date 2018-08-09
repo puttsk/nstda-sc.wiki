@@ -1,4 +1,4 @@
-# RAID configuration on IBM Spectrum Scale (Valentin)
+## RAID configuration on IBM Spectrum Scale (Valentin)
 ```
 All our storage (DAS, SAN, NAS) backends are configured with RAID6 or its equivallent.
 
@@ -13,7 +13,7 @@ The ultimate in safety is a setup with multiple storage chassis where the RAID6 
 
 ```
 
-# DNS service (Valentin)
+## DNS service (Valentin)
 ```
 For the DNS issue: 
 1. we have per-cluster internal DNS, with zone specifications for the different networks (e.g. management, data production, infiniband) and that forwards other requests to the corporate DNS. 
