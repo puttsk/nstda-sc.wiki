@@ -1,5 +1,7 @@
 ## RAID configuration on IBM Spectrum Scale: 9 July 2018 (Valentin)
 
+**Summary** Use RAID6
+
 All our storage (DAS, SAN, NAS) backends are configured with RAID6 or its equivallent.
 
 Normally there are pools of 8disks=6(data)+2(parity) or 10disks=8(data)+2(parity) in RAID6 mode that are served as LUNs to the storage frontends.
@@ -14,6 +16,8 @@ The ultimate in safety is a setup with multiple storage chassis where the RAID6 
 
 
 ## DNS service: 9 August 2018 (Valentin)
+
+**Summary** Use internal DNS server and create specific network for different zones and connections)
 
 For the DNS issue: 
 1. we have per-cluster internal DNS, with zone specifications for the different networks (e.g. management, data production, infiniband) and that forwards other requests to the corporate DNS. 
