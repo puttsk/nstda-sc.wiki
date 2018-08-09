@@ -1,5 +1,5 @@
 ## RAID configuration on IBM Spectrum Scale (Valentin)
-```
+
 All our storage (DAS, SAN, NAS) backends are configured with RAID6 or its equivallent.
 
 Normally there are pools of 8disks=6(data)+2(parity) or 10disks=8(data)+2(parity) in RAID6 mode that are served as LUNs to the storage frontends.
@@ -11,7 +11,7 @@ Also, I wouldn't go beyond 10 disks in a pool, especially with large (>=10TB) di
 
 The ultimate in safety is a setup with multiple storage chassis where the RAID6 pools are configured across the different chassis allowing one full chassis to fail without losing data (N+1). But this means something like at least 4 chassis, and having the pools of (e.g. 8) disks across all of them. And then you'd have the backups, configured in the same way..
 
-```
+
 
 ## DNS service (Valentin)
 ```
