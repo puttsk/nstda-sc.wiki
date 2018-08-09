@@ -1,4 +1,4 @@
-## RAID configuration on IBM Spectrum Scale (Valentin)
+## RAID configuration on IBM Spectrum Scale: 9 July 2018 (Valentin)
 
 All our storage (DAS, SAN, NAS) backends are configured with RAID6 or its equivallent.
 
@@ -13,8 +13,8 @@ The ultimate in safety is a setup with multiple storage chassis where the RAID6 
 
 
 
-## DNS service (Valentin)
-```
+## DNS service: 9 August 2018 (Valentin)
+
 For the DNS issue: 
 1. we have per-cluster internal DNS, with zone specifications for the different networks (e.g. management, data production, infiniband) and that forwards other requests to the corporate DNS. 
 Example entries: gaia-1.gaia-cluster.uni.lux (prod network entry), gaia-1-bmc.gaia-cluster.uni.lux (out of band management), gaia-1-ib0.gaia-cluster.uni.lux (infiniband network, first port if out of several) for the gaia-1 compute node in the gaia-cluster.uni.lux domain, while the dns server itself is dns.gaia-cluster.uni.lux; in the iris cluster infrastructure, there are two (for redundancy and ease of maintenance, in separate VMs on different physical hosts): dns1.iris-cluster.uni.lux and dns2.iris-cluster.uni.lux.
@@ -22,4 +22,3 @@ Example entries: gaia-1.gaia-cluster.uni.lux (prod network entry), gaia-1-bmc.ga
 2. for servers that are outside this internal network (e.g. backup servers hosted elsewhere) it may be necessary to add entries directly in the /etc/hosts of the cluster servers that need to access them. The alternative is to have those external servers' names entered in the corporate DNS to which your cluster-level DNS forwards queries. 
 
 Having a DNS server that you control is much (!) simpler than changing hosts files across your full infrastructure, and this may happen a lot in the beginning as you're testing things, and later as needs evolve. 
-```
