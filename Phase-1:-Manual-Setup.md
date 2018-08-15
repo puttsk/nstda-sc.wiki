@@ -19,6 +19,12 @@ Manually sets the mockup system.
 | 10.227.2.33 (TEMP) | NSTDAHPC08 | Krittin |
 | 10.227.2.34 (TEMP) | NSTDAHPC09 | Aun |
 | 10.227.2.35 (TEMP) | NSTDAHPC10 | Aun |
+| 10.227.2.40 (TEMP) | NSTDAHPC15 | Best |
+| 10.227.2.41 (TEMP) | NSTDAHPC16 | Best |
+| 10.227.2.42 (TEMP) | NSTDAHPC17 | Ar |
+| 10.227.2.43 (TEMP) | NSTDAHPC18 | Ar |
+| 10.227.2.44 (TEMP) | NSTDAHPC19 | Sea |
+| 10.227.2.45 (TEMP) | NSTDAHPC20 | Sea |
 
 
 # System setup
