@@ -35,6 +35,8 @@ $> echo $MODULEPATH
 
 # Installing EasyBuild 
 
+Based on dtu.dk [instructions](https://wiki.fysik.dtu.dk/niflheim/EasyBuild_modules#installing-easybuild)
+
 Create `modules` group and add `modules` user. In this example, `/home/opt/modules` are used for storing modules. 
 
 ```bash
@@ -59,3 +61,17 @@ Execute `boostrap_eb.py`
 ```bash
 $> python bootstrap_eb.py $EASYBUILD_PREFIX
 ```
+
+Update `$MODULEPATH`
+
+```bash
+$> export MODULEPATH="/home/opt/modules/modules/all:$MODULEPATH"
+```
+
+Load EasyBuild and check its functionality 
+
+```bash
+$> module load EasyBuild
+$> eb --version
+```
+
