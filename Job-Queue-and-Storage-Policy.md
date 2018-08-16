@@ -36,8 +36,8 @@ https://slurm.schedmd.com/priority_multifactor.html
 | 111-120 | Storage Intensive | Alberta | lenovo 1234 | 1 | 1 | 
 
 # Storage Policy 
-|Storage Cluster | FileSystem |	Usage |	Capacity | Max Read | Max write | Backup Policy |
-|:-------------:| -----:|:-------------:| :-------------:| :-------------:| :-------------:| 
+| Storage Cluster | FileSystem | Usage |	Capacity | Max Read | Max write | Backup Policy |
+| --------- |:-------------:| -----:|:-------------:| :-------------:| :-------------:| :-------------:| 
 | Loki | GPFS | /home | 10 GB | 10 GB/s |  10 GB/s  | None | 
 | Loki | GPFS | /scarch | 1024 GB | 10 GB/s |  10 GB/s  | None |
 | Loki | GPFS | /project | per project | 10 GB/s |  10 GB/s  | None |
