@@ -16,11 +16,22 @@ https://slurm.schedmd.com/priority_multifactor.html
 | Preemptive-002 | 100 | 10 nodes | 20/10 | Yes | None |
 | Preemptive-003 | 100 | 10 nodes | 20/10 | Yes | None |
 
-PriorityDecayHalfLife=14-0
-PriorityFavorSmall=NO
-PriorityMaxAge=2-0
-PriorityWeightAge=1000
-PriorityWeightFairshare=10000
-PriorityWeightJobSize=1000
-PriorityWeightPartition=1000
-PriorityWeightQOS=1
+* PriorityDecayHalfLife=14-0
+* PriorityFavorSmall=NO
+* PriorityMaxAge=2-0
+* PriorityWeightAge=1000
+* PriorityWeightFairshare=10000
+* PriorityWeightJobSize=1000
+* PriorityWeightPartition=1000
+* PriorityWeightQOS=1
+
+
+# Node list
+| ID      | Type | Cluster Name | Model | CPU Core | Total Memory  | 
+| --------- |:-------------:| -----:|:-------------:| :-------------:| :-------------:| 
+| 1-80 | Compute Intensive | Pontera | lenovel 1234 | 32*80=2560 | 128*80=10240 |
+| 91-95 | GPU Intensive | Morroc | lenovo 1234 | 1 | 1 |
+| 96-100 | GPU Appliance | Geffen | DGX1 | 1 | 1 |
+| 101-110 | Memory Intensive | Izlude | lenovo 1234 | 1 | 1 | 
+| 111-120 | Storage Intensive | Alberta | lenovo 1234 | 1 | 1 | 
+
