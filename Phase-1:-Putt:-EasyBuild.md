@@ -32,3 +32,11 @@ $> echo $LMOD_CMD
 $> echo $MODULEPATH
 /opt/apps/modulefiles/Linux:/opt/apps/modulefiles/Core
 ```
+
+# Installing EasyBuild 
+
+## Create `modules` group and add `modules` user
+
+```
+$> groupadd -g 983 modules
+$> useradd -m -c "Modules user" -d /home/opt/modules -u 983 -g modules -s /bin/bash modules
