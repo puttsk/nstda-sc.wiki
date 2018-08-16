@@ -79,3 +79,23 @@ $> export TEST_EASYBUILD_MODULES_TOOL=Lmod
 $> python -m test.framework.suite
 ```
 
+## Enable access to modules for all users
+
+Update permissions for modules directory. (In this example `/home/opt/modules/`)
+
+```bash
+$> chmod a+rx /home/opt/modules
+```
+
+Add `z01_EasyBuild.sh` to `/etc/profile.d/`. The content of the file is as follows
+
+```bash
+if [ -z "$__Init_Default_Modules" ]; then
+  export __Init_Default_Modules=1
+  export EASYBUILD_MODULES_TOOL=Lmod 
+  export EASYBUILD_PREFIX=/home/modules
+  module use $EASYBUILD_PREFIX/modules/all
+else
+  module refresh
+fi
+```
