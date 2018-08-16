@@ -35,9 +35,27 @@ $> echo $MODULEPATH
 
 # Installing EasyBuild 
 
-## Create `modules` group and add `modules` user
+Create `modules` group and add `modules` user. In this example, `/home/opt/modules` are used for storing modules. 
 
-```
+```bash
 $> groupadd -g 983 modules
 $> useradd -m -c "Modules user" -d /home/opt/modules -u 983 -g modules -s /bin/bash modules
+```
+
+Configures environment variables for bootstrapping EasyBuild
+
+```bash
+$> export EASYBUILD_PREFIX=/home/opt/modules
+```
+
+Download EasyBuild bootstrap script
+
+```bash
+$> wget https://raw.githubusercontent.com/easybuilders/easybuild-framework/develop/easybuild/scripts/bootstrap_eb.py
+```
+
+Execute `boostrap_eb.py`
+
+```bash
+$> python bootstrap_eb.py $EASYBUILD_PREFIX
 ```
