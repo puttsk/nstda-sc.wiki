@@ -68,10 +68,14 @@ Update `$MODULEPATH`
 $> export MODULEPATH="/home/opt/modules/modules/all:$MODULEPATH"
 ```
 
-Load EasyBuild and check its functionality 
+Load EasyBuild and perform functionality test
 
 ```bash
 $> module load EasyBuild
 $> eb --version
+
+# OPTIONAL
+$> export TEST_EASYBUILD_MODULES_TOOL=Lmod
+$> python -m test.framework.suite
 ```
 
