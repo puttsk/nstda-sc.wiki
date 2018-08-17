@@ -108,3 +108,9 @@ Building foss toolchain.
 $> eb foss-2018b.eb --robot
 ```
 
+The default search path for `--robot` is 
+
+```
+/home/opt/modules/software/EasyBuild/3.6.2/lib/python2.7/site-packages/easybuild_easyconfigs-3.6.2-py2.7.egg/easybuild/easyconfigs
+```
+
