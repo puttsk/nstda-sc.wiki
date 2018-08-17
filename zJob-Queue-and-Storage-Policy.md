@@ -1,10 +1,11 @@
 # Node name
 
 # Cluster
-| Year| ClusterName  | CPU (Core) | Memory (GB) | Storage (GB) | 
-| --------- |:------------:| -----:|:-------------:| :-------------:| 
-|2018 | N01 | 272 | 3648 | 15680 | 
-
+| Year| Cluster Name  | Nodes | CPU (Core) | Memory (GB) | Storage (GB) | 
+| --------- |:------------:|:------------:| -----:|:-------------:| :-------------:| 
+|2018 | N01 | 3 | 60 | 1536 | 22500 | 
+|2018 | N02 | 72 | 272 | 3648 | 15680 | 
+|2019 | N03 | - | - | - | - | 
 
 
 https://slurm.schedmd.com/priority_multifactor.html
@@ -50,7 +51,7 @@ https://slurm.schedmd.com/priority_multifactor.html
 | Loki | GPFS | /scarch | 1024 GB |1GB|1M| 10 GB/s |  10 GB/s  | None |
 | Loki | GPFS | /project | per project |1GB|1M| 10 GB/s |  10 GB/s  | None |
 | Chaos | zfs | /backup | 10TB | 1GB|1M| 100 MB/s | 100 MB/s  | None |
-| Local(Compute) | ext4 | / | 800 GB |1GB|1M| 100 MB/s |  100 MB/s  | None |
-| Local(GPU) | ext4 | / | 3680 GB |1GB|1M| 100 MB/s |  100 MB/s  | None |
-| Local(Memory) | ext4 | / | 11200 GB |1GB|1M| 100 MB/s |  100 MB/s  | None |
+| Local(Compute) | ext4 | /tmp | 800 GB -100 |1GB|1M| 100 MB/s |  100 MB/s  | None |
+| Local(GPU) | ext4 | /tmp | 3680 GB -100|1GB|1M| 100 MB/s |  100 MB/s  | None |
+| Local(Memory) | ext4 | /tmp | 11200 GB -100|1GB|1M| 100 MB/s |  100 MB/s  | None |
 
