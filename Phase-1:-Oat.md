@@ -13,13 +13,17 @@ DNS server might be needed (also for completeness), especially if we aim for pro
 [Challenge of Runnning Mixed workloads](https://kubernetes.io/blog/2017/08/kubernetes-meets-high-performance/)
 
 
-## FreeIPA
-
+# Setting
 `/etc/hosts` for every node, and also change their `hostname nstdahpc07.nstda.or.th`
 ```
 10.227.2.32 nstdahpc07.nstda.or.th        # (IPA server, Slurm Master)
-10.227.2.33 nstdahpc08.nstda.or.th        # (IPA client, Slurm ComputeNode)
+10.227.2.33 nstdahpc08.nstda.or.th        # (IPA client, Slurm ComputeNode, NFS-server)
+10.227.2.34 nstdahpc09.nstda.or.th        # (IPA client, Slurm ComputeNode, NFS-client)
 ```
+mount nfs at `/share` which will being used to test loading a built spark module on multiple machine. 
+*Not sure am i understand it correctly, we build module just once on any ComputeNode then for every distributed jobs they seperately load module to start spark-worker.
+
+# FreeIPA
 ### FreeIPA (Server) #Preparation
 ```
 yum update -y
@@ -173,7 +177,7 @@ run `ldconfig -n /usr/local/lib`
 
 ### Directories that need to created or change ownership and permission before start slurm process.
 
-Slurm Master Node
+### Slurm Master Node
 ```
 mkdir /var/spool/slurmctld /var/log/slurm
 chown slurm: /var/spool/slurmctld /var/log/slurm
@@ -183,7 +187,7 @@ touch /var/log/slurm/slurmctld.log
 chown slurm: /var/log/slurm/slurmctld.log
 ```
 
-Slurm Compute Node
+### Slurm Compute Node
 ```
 mkdir /var/spool/slurmd /var/log/slurm
 chown slurm: /var/spool/slurmd  /var/log/slurm
@@ -338,6 +342,10 @@ Now, can run `srun -N 1 hostname`!
 - [NTP Daemon in detail](https://www.digitalocean.com/community/tutorials/how-to-configure-ntp-for-use-in-the-ntp-pool-project-on-ubuntu-16-04)
 - [Official MUNGE installation guide](https://github.com/dun/munge/wiki/Installation-Guide)
 - [Another very detail wiki about Slurm Installation](https://wiki.fysik.dtu.dk/niflheim/Slurm_configuration)
+- [Mount nfs on CentOS 7](https://www.itzgeek.com/how-tos/linux/centos-how-tos/how-to-setup-nfs-server-on-centos-7-rhel-7-fedora-22.html)
+- [Very Detailed Spark on Demand script by UL](https://hpc.uni.lu/users/docs/slurm_launchers.html#apache-spark)
+- [Spark via Slurm By Princeton + pyspark on jupyter notebook](https://researchcomputing.princeton.edu/faq/spark-via-slurm)
+- [Example spark-on-slurm minimal script](https://github.com/mcapuccini/spark-on-slurm)
 ***
 
 
