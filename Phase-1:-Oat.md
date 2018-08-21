@@ -381,17 +381,46 @@ firewall-cmd --add-port 60001-63000/tcp --permanent
 
 Now, can run `srun -N 1 hostname`!
 
-# Lua && Lmod [all Slurm ComputeNode](nstdahpc{08,09}.nstda.or.th)
+# Lua && Lmod [all Slurm ComputeNode] **nstdahpc{08,09}.nstda.or.th
 [lmod official docs](https://lmod.readthedocs.io/en/latest/030_installing.html)
 ```
-wget https://sourceforge.net/projects/lmod/files/lua-5.1.4.8.tar.gz
-tar xf lua-5.1.4.8.tar.gz
-cd lua-5.1.4.8
-./configure --prefix=/opt/apps/lua/5.1.4.8
-make; make install
-cd /opt/apps/lua; ln -s 5.1.4.8 lua
-mkdir /usr/local/bin; ln -s /opt/apps/lua/lua/bin/lua /usr/local/bin
+yum install lua-posix lua lua-filesystem lua-devel tcl
 ```
+```
+wget https://sourceforge.net/projects/lmod/files/Lmod-7.8.tar.bz2
+tar xvfj Lmod-7.8.tar.bz2
+cd Lmod-7.8
+./configure --prefix=/opt/apps
+make install
+mkdir /opt/apps/modulefiles
+mkdir /share/modulefiles
+```
+`/opt/apps/lmod/lmod/init/.modulespath` add paths.
+```
+/opt/apps/modulefiles/*
+/share/modulefiles
+```
+```
+ln -s /opt/apps/lmod/lmod/init/profile        /etc/profile.d/z00_lmod.sh
+ln -s /opt/apps/lmod/lmod/init/cshrc          /etc/profile.d/z00_lmod.csh
+ln -s /opt/apps/lmod/lmod/init/profile.fish   /etc/fish/conf.d/z00_lmod.fish # No such file or directory
+```
+logout then verify installation is completed.
+```
+$ type module
+module ()
+{
+  eval $($LMOD_CMD bash $*)
+}
+
+$ echo $LMOD_CMD
+/opt/apps/lmod/lmod/libexec/lmod
+
+$ echo $MODULEPATH
+/opt/apps/modulefiles/Linux:/opt/apps/modulefiles/Core
+```
+
+
 
 # EasyBuild [nstdahpc08.nstda.or.th]
 
