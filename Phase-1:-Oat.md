@@ -381,6 +381,21 @@ firewall-cmd --add-port 60001-63000/tcp --permanent
 
 Now, can run `srun -N 1 hostname`!
 
+# Lua && Lmod [all Slurm ComputeNode](nstdahpc{08,09}.nstda.or.th)
+[lmod official docs](https://lmod.readthedocs.io/en/latest/030_installing.html)
+```
+wget https://sourceforge.net/projects/lmod/files/lua-5.1.4.8.tar.gz
+tar xf lua-5.1.4.8.tar.gz
+cd lua-5.1.4.8
+./configure --prefix=/opt/apps/lua/5.1.4.8
+make; make install
+cd /opt/apps/lua; ln -s 5.1.4.8 lua
+mkdir /usr/local/bin; ln -s /opt/apps/lua/lua/bin/lua /usr/local/bin
+```
+
+# EasyBuild [nstdahpc08.nstda.or.th]
+
+
 ### References:
 - [Official FreeIPA installation guide](https://www.freeipa.org/page/Quick_Start_Guide)
 - [Step-by-Step FreeIPA Server by DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-set-up-centralized-linux-authentication-with-freeipa-on-centos-7)
@@ -395,6 +410,7 @@ Now, can run `srun -N 1 hostname`!
 - [Very Detailed Spark on Demand script by UL](https://hpc.uni.lu/users/docs/slurm_launchers.html#apache-spark)
 - [Spark via Slurm By Princeton + pyspark on jupyter notebook](https://researchcomputing.princeton.edu/faq/spark-via-slurm)
 - [Example spark-on-slurm minimal script](https://github.com/mcapuccini/spark-on-slurm)
+- [Official lmod docs](https://lmod.readthedocs.io/en/latest/030_installing.html)
 ***
 
 
