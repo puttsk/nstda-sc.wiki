@@ -381,8 +381,8 @@ firewall-cmd --add-port 60001-63000/tcp --permanent
 
 Now, can run `srun -N 1 hostname`!
 
-# Lua && Lmod [all Slurm ComputeNode] **nstdahpc{08,09}.nstda.or.th
-[lmod official docs](https://lmod.readthedocs.io/en/latest/030_installing.html)
+# Lua && Lmod [all Slurm ComputeNode] **nstdahpc{08,09}.nstda.or.th 
+follow P' Putt & [lmod official docs](https://lmod.readthedocs.io/en/latest/030_installing.html)
 ```
 yum install lua-posix lua lua-filesystem lua-devel tcl
 ```
@@ -419,8 +419,6 @@ $ echo $LMOD_CMD
 $ echo $MODULEPATH
 /opt/apps/modulefiles/Linux:/opt/apps/modulefiles/Core
 ```
-
-
 
 # EasyBuild [nstdahpc08.nstda.or.th]
 
