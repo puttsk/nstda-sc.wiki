@@ -20,9 +20,58 @@ DNS server might be needed (also for completeness), especially if we aim for pro
 10.227.2.33 nstdahpc08.nstda.or.th        # (IPA client, Slurm ComputeNode, NFS-server)
 10.227.2.34 nstdahpc09.nstda.or.th        # (IPA client, Slurm ComputeNode, NFS-client)
 ```
-mount nfs at `/share` which will being used to test loading a built spark module on multiple machine. 
+mount nfs at `/share` which will being used to test loading a built spark module on multiple machines. 
 *Not sure am i understand it correctly, we build module just once on any ComputeNode then for every distributed jobs they seperately load module to start spark-worker.
 
+### NFS-Server[nstdahpc08.nstda.or.th]
+```
+yum install nfs-utils libnfsidmap 
+```
+```
+systemctl enable rpcbind
+systemctl enable nfs-server
+```
+```
+systemctl start rpcbind
+systemctl start nfs-server
+systemctl start rpc-statd
+systemctl start nfs-idmapd
+```
+```
+mkdir /share
+chmod 777 /share
+```
+at `/etc/exports` add following line.
+```
+/share nstdahpc09.nstda.or.th(rw,sync,no_root_squash)
+```
+then
+```
+exportfs -r
+```
+### NFS-server Firewall rules to be allowed
+```
+firewall-cmd --permanent --zone public --add-service mountd
+firewall-cmd --permanent --zone public --add-service rpc-bind
+firewall-cmd --permanent --zone public --add-service nfs
+firewall-cmd --reload
+```
+### NFS-Client[nstdahpc09.nstda.or.th]
+```
+yum -y install nfs-utils libnfsidmap
+```
+```
+systemctl enable rpcbind
+systemctl start rpcbind
+```
+```
+showmount -e nstdahpc08.nstda.or.th       # to checks available shares
+```
+```
+mkdir /share
+mount nstdahpc08.nstda.or.th:/share /share
+```
+for Auto-mount when reboot see [reference](https://www.itzgeek.com/how-tos/linux/centos-how-tos/how-to-setup-nfs-server-on-centos-7-rhel-7-fedora-22.html)
 # FreeIPA
 ### FreeIPA (Server) #Preparation
 ```
