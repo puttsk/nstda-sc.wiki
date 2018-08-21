@@ -433,6 +433,16 @@ chmod a+rx /share/modulefiles
 module use /share/modulefiles
 module load all/EasyBuild/3.6.2
 ```
+
+try to build HPL
+```
+eb HPL-2.0-goolf-1.4.10.eb --robot
+```
+verify
+```
+module load HPL/2.0-goolf-1.4.10
+which xhpl
+```
 ### References:
 - [Official FreeIPA installation guide](https://www.freeipa.org/page/Quick_Start_Guide)
 - [Step-by-Step FreeIPA Server by DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-set-up-centralized-linux-authentication-with-freeipa-on-centos-7)
