@@ -421,8 +421,18 @@ $ echo $MODULEPATH
 ```
 
 # EasyBuild [nstdahpc08.nstda.or.th]
-
-
+install via bootstrap script
+```
+useradd easybuild
+su - easybuild
+wget https://raw.githubusercontent.com/easybuilders/easybuild-framework/develop/easybuild/scripts/bootstrap_eb.py
+export EASYBUILD_PREFIX=$HOME/.local/easybuild
+export EASYBUILD_INSTALLPATH_MODULES=/share/modulefiles
+python bootstrap_eb.py $EASYBUILD_PREFIX
+chmod a+rx /share/modulefiles
+module use /share/modulefiles
+module load all/EasyBuild/3.6.2
+```
 ### References:
 - [Official FreeIPA installation guide](https://www.freeipa.org/page/Quick_Start_Guide)
 - [Step-by-Step FreeIPA Server by DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-set-up-centralized-linux-authentication-with-freeipa-on-centos-7)
