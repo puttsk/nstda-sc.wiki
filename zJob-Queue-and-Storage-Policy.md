@@ -65,3 +65,6 @@ https://slurm.schedmd.com/priority_multifactor.html
 | Local(GPU) | /tmp | 3200 GB raid 0 (shared) |1GB|1M | 1 | None |
 | Local(Memory)  | /tmp | 4800 GB raid 5 (shared) |1GB|1M | 1 | None |
 
+# Metric
+* Job queue wait time
+* 
