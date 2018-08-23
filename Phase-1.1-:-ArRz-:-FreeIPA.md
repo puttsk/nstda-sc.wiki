@@ -1,4 +1,4 @@
-#FreeIPA
+# FreeIPA
 ## nstdahpc17 (ipa-server)
 
 set hostname
