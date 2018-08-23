@@ -7,3 +7,6 @@
 * [Manaschai](./Phase-1:-Manaschai)
 * [Playground and testing](./Playground-and-testing)
 * [Practices from UL](./Practices-from-UL)
+* ArRz
+    1. [FreeIPA](./Phase-1.1-:-ArRz-:-FreeIPA)
+    2. [Slurm](./Phase-1.2-:-ArRz-:-Slurm)
