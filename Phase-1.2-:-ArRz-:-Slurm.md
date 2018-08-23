@@ -18,14 +18,19 @@ systemctl enable munge.service
 systemctl start munge.service
 ```
 
-download && install slurm
+download && rpmbuild slurm
 ```
 wget https://download.schedmd.com/slurm/slurm-17.11.9-2.tar.bz2
 rpmbuild -ta slurm-17.11.9-2.tar.bz2
-rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-perlapi-17.11.8-1.el7.x86_64.rpm slurm-slurmctld-17.11.8-1.el7.x86_64.rpm
 ```
 
 ## Controller Node
+
+install slurmctld
+```
+rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-perlapi-17.11.8-1.el7.x86_64.rpm slurm-slurmctld-17.11.8-1.el7.x86_64.rpm 
+```
+
 enable && start slurmctld service 
 ```
 systemctl enable slurmctld
@@ -33,6 +38,12 @@ systemctl start slurmctld
 ```
 
 ## Compute Node
+
+install slurmd
+```
+rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-perlapi-17.11.8-1.el7.x86_64.rpm slurm-slurmd-17.11.8-1.el7.x86_64.rpm 
+```
+
 enable && start slurmd service 
 ```
 systemctl enable slurmd
