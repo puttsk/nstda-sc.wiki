@@ -1,0 +1,40 @@
+# Slurm
+
+## Both Node
+add user && group slurm
+```
+groupadd slurm
+useradd slurm -g slurm
+```
+
+install munge && slurm packages dependency
+```
+yum install readline-devel perl-ExtUtils-MakeMaker pam-devel hwloc hwloc-devel mysql++-devel lua-devel man2html rpmbuild gcc munge
+```
+
+enable && start munge service
+```
+systemctl enable munge.service
+systemctl start munge.service
+```
+
+download && install slurm
+```
+wget https://download.schedmd.com/slurm/slurm-17.11.9-2.tar.bz2
+rpmbuild -ta slurm-17.11.9-2.tar.bz2
+rpm --install slurm-17.11.8-1.el7.x86_64.rpm slurm-perlapi-17.11.8-1.el7.x86_64.rpm slurm-slurmctld-17.11.8-1.el7.x86_64.rpm
+```
+
+## Controller Node
+enable && start slurmctld service 
+```
+systemctl enable slurmctld
+systemctl start slurmctld
+```
+
+## Compute Node
+enable && start slurmd service 
+```
+systemctl enable slurmd
+systemctl start slurmd
+```
