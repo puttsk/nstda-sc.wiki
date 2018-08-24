@@ -7,7 +7,7 @@ Impact society with computational platform
 * Encourage ecosystem and community for shared computation power and knowledge-based 
 
 # Objective
-* Job queue grater than 60%
+* Resource utilization grater than 60%
 * Reuse knowledge based 50%
 * Reduce cost of country investment in computing platform 5%
 * Queue waiting time for typical job not more than 5 days
