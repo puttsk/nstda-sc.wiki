@@ -54,4 +54,8 @@ vi /etc/hosts
 ```
 yum install ipa-client
 ipa-client-install --server nstdahpc15.nstda.or.th --domain nstda.or.th --ntp-server nstdahpc15.nstda.or.th
+    Dns Discovery = yes
+    Continue to configure the system with these values = yes
+    User authorized to enroll computers = (User login on nstdahpc15)
+    Password for ...@nstda.or.th = (Password login on nstdahpc15)
 ```
