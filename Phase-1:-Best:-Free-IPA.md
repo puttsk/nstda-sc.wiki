@@ -1,6 +1,6 @@
 ## **nstdahpc15 (IPA-Server)**
 
-### **Set Hostname**
+### **Set IPA-Server Hostname**
 ```
 hostnamectl set-hostname nstdahpc15.nstda.or.th
 ```
@@ -29,5 +29,29 @@ for SERV in ntp http https ldap ldaps kerberos kpasswd; do firewall-cmd --perman
 firewall-cmd --reload
 ```
 
+### **Disable check users on sshd**
+```
+vi /etc/ssh/sshd_config
+   Comment(#) AllowUsers
+systemctl restart sshd.service
+```
 
 ## **nstdahpc16 (IPA-Client)**
+
+### **Set IPA-Client Hostname**
+```
+hostnamectl set-hostname nstdahpc16.nstda.or.th
+```
+
+### **Add host**
+```
+vi /etc/hosts
+    10.227.2.40 nstdahpc15.nstda.or.th nstdahpc15
+    10.227.2.41 nstdahpc16.nstda.or.th nstdahpc16
+```
+
+### **Installing IPA-Client**
+```
+yum install ipa-client
+ipa-client-install --server nstdahpc15.nstda.or.th --domain nstda.or.th --ntp-server nstdahpc15.nstda.or.th
+```
