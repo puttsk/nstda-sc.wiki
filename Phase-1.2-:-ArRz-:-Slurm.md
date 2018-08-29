@@ -17,7 +17,7 @@ create munge.key
 dd if=/dev/random bs=1 count=1024 >/etc/munge/munge.key (paranoid way)
 dd if=/dev/urandom bs=1 count=1024 >/etc/munge/munge.key (impatient way)
 chown munge:munge /etc/munge/munge.key
-chmod 600 /etc/munge/munge.key
+chmod 400 /etc/munge/munge.key
 ```
 
 enable && start munge service
