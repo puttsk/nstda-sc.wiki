@@ -12,6 +12,11 @@ install munge && slurm packages dependency
 yum install readline-devel perl-ExtUtils-MakeMaker pam-devel hwloc hwloc-devel mysql++-devel lua-devel man2html rpmbuild gcc munge
 ```
 
+create munge.key
+```
+dd if=/dev/random bs=1 count=1024 >/etc/munge/munge.key
+```
+
 enable && start munge service
 ```
 systemctl enable munge.service
