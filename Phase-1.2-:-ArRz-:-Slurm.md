@@ -9,7 +9,7 @@ useradd slurm -g slurm
 
 install munge && slurm packages dependency
 ```
-yum install wget readline-devel perl-ExtUtils-MakeMaker pam-devel hwloc hwloc-devel mysql++-devel lua-devel man2html rpmbuild gcc munge
+yum install wget readline-devel perl-ExtUtils-MakeMaker pam-devel hwloc hwloc-devel mysql++-devel lua-devel man2html rpm-build gcc munge
 ```
 
 create munge.key
