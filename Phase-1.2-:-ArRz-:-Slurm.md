@@ -61,8 +61,25 @@ install slurmd
 rpm --install slurm-17.11.9-2.el7.x86_64.rpm slurm-perlapi-17.11.9-2.el7.x86_64.rpm slurm-slurmd-17.11.9-2.el7.x86_64.rpm 
 ```
 
+<!--
+yum install hwloc
+cd /etc/slurm/
+cp slurm.conf.example slurm.conf
+mkdir -p /var/spool/slurm/d
+chown slurm:slurm /var/spool/slurm/d
+-->
+
 enable && start slurmd service 
 ```
 systemctl enable slurmd
 systemctl start slurmd
 ```
+
+<!--
+slurm.conf
+```
+ClusterName=nstdahpc
+ControlMachine=nstdahpc17
+NodeName=nstdahpc[17-18] Procs=1 State=UNKNOWN
+```
+-->
