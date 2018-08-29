@@ -38,7 +38,7 @@ rpmbuild -ta slurm-17.11.9-2.tar.bz2
 
 install slurmctld
 ```
-rpm --install slurm-17.11.9-2.el7.x86_64.rpm slurm-perlapi-17.11.9-2.el7.x86_64.rpm slurm-slurmctld-17.11.9-2.el7.x86_64.rpm slurm-slurmd-17.11.9-2.el7.x86_64.rpm slurm-example-configs-17.11.9-2.el7.x86_64.rpm
+rpm --install slurm-17.11.9-2.el7.x86_64.rpm slurm-perlapi-17.11.9-2.el7.x86_64.rpm slurm-slurmctld-17.11.9-2.el7.x86_64.rpm slurm-example-configs-17.11.9-2.el7.x86_64.rpm
 ```
 <!--
 cd /etc/slurm/
