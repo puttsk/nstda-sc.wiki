@@ -12,6 +12,7 @@ install munge && slurm packages dependency
 yum install wget readline-devel perl-ExtUtils-MakeMaker pam-devel hwloc hwloc-devel mysql++-devel lua-devel man2html rpm-build gcc munge munge-devel
 ```
 
+<!--
 create munge.key
 ```
 dd if=/dev/random bs=1 count=1024 >/etc/munge/munge.key (paranoid way)
@@ -19,6 +20,7 @@ dd if=/dev/urandom bs=1 count=1024 >/etc/munge/munge.key (impatient way)
 chown munge:munge /etc/munge/munge.key
 chmod 400 /etc/munge/munge.key
 ```
+-->
 
 enable && start munge service
 ```
@@ -37,10 +39,12 @@ rpmbuild -ta slurm-17.11.9-2.tar.bz2
 install slurmctld
 ```
 rpm --install slurm-17.11.9-2.el7.x86_64.rpm slurm-perlapi-17.11.9-2.el7.x86_64.rpm slurm-slurmctld-17.11.9-2.el7.x86_64.rpm slurm-slurmd-17.11.9-2.el7.x86_64.rpm slurm-example-configs-17.11.9-2.el7.x86_64.rpm
+<!--
 cd /etc/slurm/
 cp slurm.conf.example slurm.conf
 mkdir -p /var/spool/slurm/ctld
 chown slurm:slurm /var/spool/slurm/ctld
+-->
 ```
 
 enable && start slurmctld service 
