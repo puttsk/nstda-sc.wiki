@@ -61,3 +61,4 @@ eb -S ^GCC-4.6
 eb foss-2018b.eb -r
 ```
 
+<!-- https://wiki.fysik.dtu.dk/niflheim/EasyBuild_modules#toolchain-step-by-step-guide -->
