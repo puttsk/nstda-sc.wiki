@@ -52,6 +52,8 @@ enable && start slurmctld service
 ```
 systemctl enable slurmctld
 systemctl start slurmctld
+firewall-cmd --add-port 6817/tcp --permanent
+firewall-cmd --add-port 60001-63000/tcp --permanent # If set SrunPortRange=60001-63000
 ```
 
 ## Compute Node
@@ -73,6 +75,7 @@ enable && start slurmd service
 ```
 systemctl enable slurmd
 systemctl start slurmd
+firewall-cmd --add-port 6818/tcp --permanent
 ```
 
 <!--
