@@ -47,6 +47,13 @@ update easybuild
 eb --install-latest-eb-release
 ```
 
+build && install environment
+```
+eb GCC-4.7.2.eb
+module load GCC/4.7.2
+gcc --version | grep ^gcc
+```
+
 eb example command
 ```
 eb --list-toolchains
