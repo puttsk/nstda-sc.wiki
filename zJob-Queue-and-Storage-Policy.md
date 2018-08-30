@@ -10,7 +10,30 @@
 
 https://slurm.schedmd.com/priority_multifactor.html
 
-# Queue Type
+# Requirement
+| Job group | Flavor | Node | Job size | I/O | (PriorityWeightAge) | (PriorityWeightFairshare)  |(PriorityWeightPartition) | 
+| --------- |:----------:|:----------:|:---------:| -----:|:---------:| :--------:| :---------:| 
+| Stencil & Finite difference method | Compute, GPU | Medium | Small | High | 2000 | 10000 | 1000 |
+| N-body problem | Compute | High | Small | High | 2000 | 10000 | 1000 |
+| Sparse matrix operation | Compute, FAT | High | Small | High | 2000 | 10000 | 1000 |
+| Dense matrix operations | Compute, FAT, GPU | Medium | Small | High | 2000 | 10000 | 1000 |
+| Tensor computation | GPU| Medium | Small | High | 2000 | 10000 | 1000 |
+| Graph computing | Compute, GPU| Medium | Small | High | 2000 | 10000 | 1000 |
+| I/O & memory intensive computing | FAT | Medium | Small | High | 2000 | 10000 | 1000 |
+
+
+
+# Partitions 
+| Partition Name | Node | Default time | Max time| Max node/User |
+| --------- |:-------------:|:-------------:| -----:|:-------------:| 
+| Interactive | 5 | 01:00:00:00 | 02:00:00:00 | 2 |
+| Short | 5 | 02:00:00:00 | 05:00:00:00 | 2 |
+| Long | 65 | 02:00:00:00 | 30:02:00:00 | 2 |
+| FAT | 65 | 02:00:00:00 | 30:02:00:00 | 2 |
+| GPU | 65 | 02:00:00:00 | 30:02:00:00 | 2 |
+
+
+# QOS (Queue Type)
 | Queue type      | Time limit (Day) | Resources limit (CPU/Node) | Number of job limit  | Best effort  | Job_priority Factors |
 | --------- |:-------------:| -----:|:-------------:| :-------------:| :-------------:| 
 | Interactive | 1 | 10/5 | 2 | No | None |
