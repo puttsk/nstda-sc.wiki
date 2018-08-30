@@ -60,7 +60,7 @@ firewall-cmd --add-port 60001-63000/tcp --permanent # If set SrunPortRange=60001
 
 install slurmd
 ```
-rpm --install slurm-17.11.9-2.el7.x86_64.rpm slurm-perlapi-17.11.9-2.el7.x86_64.rpm slurm-slurmd-17.11.9-2.el7.x86_64.rpm 
+rpm --install slurm-17.11.9-2.el7.x86_64.rpm slurm-perlapi-17.11.9-2.el7.x86_64.rpm slurm-slurmd-17.11.9-2.el7.x86_64.rpm slurm-pam_slurm-17.11.9-2.el7.x86_64.rpm
 ```
 
 <!--
@@ -78,12 +78,19 @@ systemctl start slurmd
 firewall-cmd --add-port 6818/tcp --permanent
 ```
 
+limit access on compute nodes (/etc/pam.d/sshd
+```
+account    required     pam_slurm.so
+```
+
 <!--
 slurm.conf
 ```
 ClusterName=nstdahpc
 ControlMachine=nstdahpc17
 SrunPortRange=60001-63000
+UsePAM=1
 NodeName=nstdahpc[18-20] Procs=2 State=UNKNOWN
+
 ```
 -->
