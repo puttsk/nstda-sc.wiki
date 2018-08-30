@@ -80,6 +80,7 @@ slurm.conf
 ```
 ClusterName=nstdahpc
 ControlMachine=nstdahpc17
-NodeName=nstdahpc[17-18] Procs=1 State=UNKNOWN
+SrunPortRange=60001-63000
+NodeName=nstdahpc[18-20] Procs=2 State=UNKNOWN
 ```
 -->
