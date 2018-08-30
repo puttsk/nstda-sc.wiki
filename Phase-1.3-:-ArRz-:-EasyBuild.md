@@ -59,6 +59,7 @@ eb example command
 eb --list-toolchains
 eb -S ^GCC-4.6
 eb foss-2018b.eb -r
+eb foss-2018b.eb --robot
 ```
 
 <!-- https://wiki.fysik.dtu.dk/niflheim/EasyBuild_modules#toolchain-step-by-step-guide -->
