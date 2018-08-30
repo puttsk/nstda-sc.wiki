@@ -10,3 +10,4 @@
 * ArRz
     1. [FreeIPA](./Phase-1.1-:-ArRz-:-FreeIPA)
     2. [Slurm](./Phase-1.2-:-ArRz-:-Slurm)
+    3. [EasyBuild](./Phase-1.3-:-ArRz-:-EasyBuild)
