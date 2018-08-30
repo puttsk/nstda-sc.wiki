@@ -78,7 +78,7 @@ systemctl start slurmd
 firewall-cmd --add-port 6818/tcp --permanent
 ```
 
-limit access on compute nodes (/etc/pam.d/sshd
+limit access on compute nodes (/etc/pam.d/sshd)
 ```
 account    required     pam_slurm.so
 ```
