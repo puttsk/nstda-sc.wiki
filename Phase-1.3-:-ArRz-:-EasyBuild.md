@@ -7,7 +7,7 @@ yum install Lmod
 
 ##EasyBuild
 
-add user && group module
+add user && group modules
 ```
 groupadd -g 983 modules
 useradd -m -c "Modules user" -d /home/modules -u 983 -g modules -s /bin/bash modules
