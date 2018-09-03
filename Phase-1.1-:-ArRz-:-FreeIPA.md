@@ -15,6 +15,8 @@ add hostname /etc/hosts
 disable ipv6 on lo interface
 ```
 sysctl net.ipv6.conf.lo.disable_ipv6=0
+
+PS. edit in /etc/sysctl.conf for permanent
 ```
 
 disable check users for sshd
@@ -35,7 +37,6 @@ add ipa services on firewall
 for SERV in ntp http https ldap ldaps kerberos kpasswd; do firewall-cmd --permanent --add-service=$SERV; done
 firewall-cmd --reload
 ```
-
 
 ## nstdahpc18 (ipa-client)
 
