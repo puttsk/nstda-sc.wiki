@@ -38,10 +38,12 @@ install slurmctld
 ```
 rpm --install slurm-17.11.9-2.el7.x86_64.rpm slurm-perlapi-17.11.9-2.el7.x86_64.rpm slurm-slurmctld-17.11.9-2.el7.x86_64.rpm slurm-example-configs-17.11.9-2.el7.x86_64.rpm
 ```
+```
 cd /etc/slurm/
 cp slurm.conf.example slurm.conf
 mkdir -p /var/spool/slurm/ctld
 chown slurm:slurm /var/spool/slurm/ctld
+```
 
 enable && start slurmctld service 
 ```
@@ -58,11 +60,13 @@ install slurmd
 rpm --install slurm-17.11.9-2.el7.x86_64.rpm slurm-perlapi-17.11.9-2.el7.x86_64.rpm slurm-slurmd-17.11.9-2.el7.x86_64.rpm slurm-pam_slurm-17.11.9-2.el7.x86_64.rpm
 ```
 
+```
 yum install hwloc
 cd /etc/slurm/
 cp slurm.conf.example slurm.conf
 mkdir -p /var/spool/slurm/d
 chown slurm:slurm /var/spool/slurm/d
+```
 
 enable && start slurmd service 
 ```
@@ -71,9 +75,16 @@ systemctl start slurmd
 firewall-cmd --add-port 6818/tcp --permanent
 ```
 
-limit access on compute nodes (/etc/pam.d/sshd)
+pam_slurmd.so limit access on compute nodes (/etc/pam.d/sshd)
 ```
 account    required     pam_slurm.so
+```
+
+pam_slurm_adopt.so limit access on compute nodes (/etc/pam.d/slurmd)
+```
+auth    required        pam_localuser.so
+account required        pam_unix.so
+session required        pam_limits.so
 ```
 
 slurm.conf
