@@ -75,6 +75,10 @@ systemctl start slurmd
 firewall-cmd --add-port 6818/tcp --permanent
 ```
 
+<!--
+https://hpcworks.wordpress.com/2017/05/29/setup-slurm-pam-plugin-on-centos-7/
+-->
+
 pam_slurmd.so limit access on compute nodes (/etc/pam.d/sshd)
 ```
 account    sufficient   pam_access.so
