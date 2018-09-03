@@ -77,6 +77,7 @@ firewall-cmd --add-port 6818/tcp --permanent
 
 pam_slurmd.so limit access on compute nodes (/etc/pam.d/sshd)
 ```
+account    sufficient   pam_access.so
 account    required     pam_slurm.so
 ```
 
