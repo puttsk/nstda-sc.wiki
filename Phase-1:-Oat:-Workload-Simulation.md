@@ -1,10 +1,13 @@
 Barcelona Super Computing (BSC) is main contributor in the past. 
 
+[Official Slurm website provided Not-maintained Simulator from BSC [link access denied]](https://slurm.schedmd.com/download.html)
+
 seem like built-in simulator was included in older version < 15.xx 
 just `--enable-simulator`. <br/>
 [as we can see in this repo](https://github.com/beninim/slurm_simulator/blob/master/slurm-15.08.6/configure)<br/>
 after that these built-in simulator disappear. <br/>
 Best bet (13-09-2018)  <br/>
+https://github.com/ubccr-slurm-simulator/slurm_sim_tools <br/>
 https://github.com/ubccr-slurm-simulator/slurm_simulator <br/>
 https://xdmod.ccr.buffalo.edu/
 ### Ref
