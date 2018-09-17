@@ -76,17 +76,20 @@ https://slurm.schedmd.com/priority_multifactor.html
 | Local(GPU) | ext4 | Temp | 3.68 TB | 100 MB/s |  100 MB/s  | 
 | Local(Memory) | ext4 | Temp | 11.2 TB | 100 MB/s |  100 MB/s  | 
 
+* total /scratch 350TB
+* total /data 340TB
+* utility 10tb
 
 # Storage Policy 
 | Storage Cluster | Usage | Capacity | Max Size | Max File | File Lifetime |Backup Policy |
 | --------- |:--------:| -----:|:-------:| :------:| :--------:| :-------:| 
-| Loki | /home | 10 GB |1GB|1M | 30 | None | 
-| Loki | /scarch | 1024 GB |1GB|1M | 30| None |
-| Loki | /project | per project |1GB|1M | per project| None |
-| Chaos | /backup | 10TB | 1GB|1M | 90 | None |
-| Local(Compute) | /tmp | 300GB raid 1 (shared) |1GB|1M | 1 |None |
-| Local(GPU) | /tmp | 3200 GB raid 0 (shared) |1GB|1M | 1 | None |
-| Local(Memory)  | /tmp | 4800 GB raid 5 (shared) |1GB|1M | 1 | None |
+| Loki | /data/home | 10 GB | unlimited | 1M | unlimited | None | 
+| Loki | /scratch | 5 TB | unlimited |1M | 30| None |
+| Loki | /data/project | per project |unlimited|1M | per project| None |
+|* Chaos | /backup | 10TB | 1GB|1M | 90 | None |
+| Local(Compute) | /tmp | 300GB raid 1 (shared) |unlimited|1M | job life |None |
+| Local(GPU) | /tmp | 3200 GB raid 0 (shared) |unlimited|1M | job life | None |
+| Local(Memory)  | /tmp | 4800 GB raid 5 (shared) |unlimited|1M | job life | None |
 
 # Metric
 * Job queue wait time
